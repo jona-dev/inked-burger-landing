@@ -88,6 +88,7 @@
   .cta h2{font-size:clamp(2.6rem,8vw,6rem);line-height:.95;text-shadow:0 4px 30px rgba(0,0,0,.7)}
   .cta .lead{margin-left:auto;margin-right:auto}
   @media(max-width:899px){
+    .hint{position:static;transform:none;animation:none;margin-top:16px;text-align:left}
     .stage{justify-content:flex-end;padding-bottom:36px}
     .stage .panel{align-self:center;max-width:none;width:100%}
     .cta{justify-content:flex-end;padding-bottom:60px}
@@ -118,7 +119,7 @@
     <g class="layer" data-name="cheddar"><image href="img/cheddar.webp" x="120.0" y="264.9" width="360" height="186.1"/></g>
     <g class="layer" data-name="onion"><image href="img/onion.webp" x="160.0" y="250.3" width="280" height="187.3"/></g>
     <g class="layer" data-name="bun-top"><image href="img/bun-top.webp" x="140.0" y="152.0" width="320" height="256.0"/></g>
-    <g id="full" style="opacity:0"><image href="img/completa.webp" x="135.0" y="220.7" width="330" height="278.5"/></g>
+    <g id="full" style="opacity:0"><image href="img/completa.webp" x="114.0" y="188.0" width="372" height="314.0"/></g>
   </g>
 </svg>
 
@@ -241,10 +242,11 @@
     const s = Math.min(innerWidth, innerHeight) / 600;                 // escala del viewBox (meet)
     const back = 1 - ease(clamp((f - 6.3) / 0.8));                      // 0 al llegar al cierre final
     const shift = wide ? -innerWidth * 0.22 * ease(clamp(f / 0.9)) * back : 0;
-    const lift = wide ? 0 : -innerHeight * 0.2 * ease(clamp(f / 0.9)) * back;
+    const lift = wide ? 0 : (-innerHeight * 0.2 * ease(clamp(f / 0.9)) + innerHeight * 0.1 * (1 - ease(clamp(f / 0.9)))) * back;
     svg.style.transform = `translate(${shift.toFixed(1)}px, ${lift.toFixed(1)}px)`;
     const ox = (innerWidth - 600 * s) / 2 + shift, oy = (innerHeight - 600 * s) / 2 + lift;
     const closing = ease(clamp((f - 6.0) / 0.55));                      // 0 = armando, 1 = cerrada
+    const yref = +layers[0].dataset.cy;
     let best = -1, bestAct = 0, bestY = 0, bestX = 0;
 
     layers.forEach(el => {
@@ -261,16 +263,18 @@
       const rot = c.r * (1 - ease(raw));
       const lit = Math.max(act, closing);
       const sc = 1 + 0.02 * act;
+      const comp = (cy - yref) * -0.18 * closing;                        // al cerrar la pila se compacta
+      const gs = 1 - 0.1 * closing;
       el.setAttribute('transform',
-        `translate(0 ${(-hover + drop).toFixed(2)}) translate(${cx} ${cy}) rotate(${rot.toFixed(2)}) scale(${sc.toFixed(4)}) translate(${-cx} ${-cy})`);
-      el.style.opacity = (clamp((f - (c.rank - 0.9)) / 0.6) * (1 - closing)).toFixed(3);
-      el.style.filter = `brightness(${(0.74 + 0.26 * lit).toFixed(3)})`;
+        `translate(300 345) scale(${gs.toFixed(4)}) translate(-300 -345) translate(0 ${(-hover + drop + comp).toFixed(2)}) translate(${cx} ${cy}) rotate(${rot.toFixed(2)}) scale(${sc.toFixed(4)}) translate(${-cx} ${-cy})`);
+      el.style.opacity = (clamp((f - (c.rank - 0.9)) / 0.6) * (1 - clamp((closing - 0.85) / 0.15))).toFixed(3);
+      el.style.filter = `brightness(${(0.82 + 0.18 * lit).toFixed(3)}) saturate(${(1.12 - 0.12 * lit).toFixed(3)})`;
       if (act > bestAct) {
         bestAct = act; best = c.rank;
         bestY = oy + (cy - hover) * s; bestX = ox + (+el.dataset.right - (+el.dataset.right - cx) * 0.25) * s;
       }
     });
-    full.style.opacity = closing.toFixed(3);
+    full.style.opacity = clamp((closing - 0.6) / 0.25).toFixed(3);
 
     // texto de cada etapa: solo se ve el de la capa activa; en escritorio sube/baja hasta quedar a la altura de su capa
     panels.forEach((p, i) => {

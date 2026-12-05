@@ -92,6 +92,11 @@
     .stage .panel{align-self:center;max-width:none;width:100%}
     .cta{justify-content:flex-end;padding-bottom:60px}
   }
+  #leader{position:fixed;height:1px;background:var(--amber);z-index:2;pointer-events:none;opacity:0;display:none}
+  #leader::before{content:"";position:absolute;left:-4px;top:-3px;width:7px;height:7px;border-radius:50%;background:var(--amber)}
+  #burger-bg{will-change:transform,opacity}
+  .stage .panel{will-change:transform,opacity}
+  @media(min-width:900px){#leader{display:block}.stage .panel.left{align-self:flex-end}}
   footer{position:relative;z-index:1;text-align:center;padding:30px;color:var(--muted);font-size:.85rem;
     background:rgba(26,15,10,.85)}
   .info{display:grid;gap:6px;color:var(--muted);margin:14px 0 22px}
@@ -116,6 +121,7 @@
   </g>
 </svg>
 
+<div id="leader" aria-hidden="true"></div>
 <header>
   <a class="logo" href="#inicio">INKED <span>BURGER</span></a>
   <nav><a href="#menu">Menú</a><a href="#pan">Ingredientes</a><a href="#visitanos">Visitanos</a><a class="btn" href="#pedir">Pedí ahora</a></nav>
@@ -194,66 +200,106 @@
   const glow = document.querySelector('.glow');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Posición "desarmada" (x, y, rotación) y turno de llegada de cada capa (0 = primera en caer).
-  // Todo converge a 0,0,0 al armarse. Las unidades son las del viewBox del SVG.
-  // x, y: desplazamiento inicial · r: giro inicial (grados)
-  // Capas blandas (soft): caen vistas desde arriba (tilt = ángulo inicial de la cámara sobre la cara)
-  // y se van acostando hasta quedar de perfil. spin = giro de la cara dentro de su plano.
-  // rest: giro final mínimo, para que no queden como barras perfectamente rectas.
+  // Burger "abierta" en vertical, al estilo de las landing de producto:
+  //  - cada capa baja desde arriba (solo en vertical, con un asentamiento suave) hasta su lugar;
+  //  - mientras se arma, la capa de la etapa actual queda brillante y el resto se atenúa;
+  //  - al llegar "Y se cierra" los huecos se cierran y la burger queda armada;
+  //  - en escritorio, una línea une la capa activa con su texto.
+  // Unidades = las del viewBox del SVG (600x600).
+  const G = 28;                                            // separación entre capas abiertas
   const cfg = {
-    'bun-bottom': { x:  70, y:  106, r:  5, rank: 0 },
-    'patty':      { x: -150, y:  -20, r: -4, rank: 1 },
-    'cheddar':    { x:  90, y:  -74, rank: 2, soft: true, tilt: 62, spin:  40, rest:  0.9 },
-    'onion':      { x: -90, y: -110, rank: 3, soft: true, tilt: 58, spin:  25, rest: -0.7 },
-    'mayo':       { x:  70, y: -149, rank: 4, soft: true, tilt: 64, spin: 110, rest:  0.6 },
-    'bun-top':    { x:   0, y: -172, r: -6, rank: 5 },
+    'bun-bottom': { rank: 0, from:  0 },                   // el pan de abajo solo aparece; el resto baja
+    'patty':      { rank: 1, from: -130 },
+    'cheddar':    { rank: 2, from: -130, soft: true, tilt: 52, spin:  40, rest:  0.9 },
+    'onion':      { rank: 3, from: -130, soft: true, tilt: 48, spin:  25, rest: -0.7 },
+    'mayo':       { rank: 4, from: -130, soft: true, tilt: 54, spin: 110, rest:  0.6 },
+    'bun-top':    { rank: 5, from: -130 },
   };
-  // Los ingredientes que faltan llegar flotan siempre POR ENCIMA de lo ya apilado (solo el pan de abajo
-  // parte más abajo, porque sube a su lugar). Así nunca tapan a los que ya aterrizaron.
-  // centro de cada capa (eje de giro). Las blandas giran su canto alrededor de su propio centro.
   layers.forEach(el => {
     const t = el.querySelector('.edge') || el, b = t.getBBox();
     el.dataset.cx = b.x + b.width / 2; el.dataset.cy = b.y + b.height / 2;
   });
-    const ease = t => 1 - Math.pow(1 - t, 3);
-  // con rebote leve: pasa un poco de largo y vuelve (los ingredientes blandos "se acomodan")
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  const easeSettle = t => { const c1 = 0.9, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
   const easeBack = t => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
   const clamp = v => Math.max(0, Math.min(1, v));
 
-  // f = scroll medido en pantallas (0 = tope). La capa de rank i aterriza en f = i + 1.05,
-  // justo cuando llega el texto de su etapa. Las capas blandas aparecen un poco antes de su turno.
+  // f = scroll medido en "pantallas de etapa" (0 = tope). La capa de rank i aterriza en f = i + 1.05,
+  // justo cuando llega el texto de su etapa.
   const svg = document.getElementById('burger-bg');
+  const leader = document.getElementById('leader');
+  const panels = [...document.querySelectorAll('.stage .panel')];
+  const sections = panels.map(p => p.parentElement);
   let target = 0, current = 0;
   const readScroll = () => { target = scrollY / (innerHeight * 0.6); };
 
   const render = f => {
+    const wide = innerWidth >= 900;
+    const s = Math.min(innerWidth, innerHeight) / 600;                 // escala del viewBox (meet)
+    // la burger se corre a la izquierda en escritorio mientras se arma, y vuelve al centro en el cierre
+    const shift = wide ? -innerWidth * 0.22 * ease(clamp(f / 0.9)) * (1 - ease(clamp((f - 6.3) / 0.8))) : 0;
+    const lift = wide ? 0 : -innerHeight * 0.2 * ease(clamp(f / 0.9)) * (1 - ease(clamp((f - 6.3) / 0.8)));  // en celular sube para dejar lugar al texto
+    svg.style.transform = `translate(${shift.toFixed(1)}px, ${lift.toFixed(1)}px)`;
+    const gap = 1 - ease(clamp((f - 6.0) / 0.6));                        // 1 = abierta, 0 = cerrada
+    const ox = (innerWidth - 600 * s) / 2 + shift, oy = (innerHeight - 600 * s) / 2 + lift;
+    let best = -1, bestAct = 0, bestY = 0, bestX = 0;
+
     layers.forEach(el => {
       const c = cfg[el.dataset.name];
       const st = Math.max(0, c.rank - 0.4), en = c.rank + 1.05;
       const raw = clamp((f - st) / (en - st));
-      const t = ease(raw);
-      const k = 1 - t;                                   // posición: sin rebote
+      const slot = (2.5 - c.rank) * G * gap;                             // posición en la burger abierta
+      const drop = c.from * (1 - easeSettle(raw));                       // viene desde arriba, con asentamiento
       const cx = +el.dataset.cx, cy = +el.dataset.cy;
+      const d = f - (c.rank + 1.2);
+      const act = clamp((0.6 - Math.abs(d)) / 0.2);                      // 1 = es la capa de la etapa actual
+      const lit = Math.max(act, 1 - gap);                                // al cerrarse, todas brillan
+      const sc = 1 + 0.025 * act;
+      el.setAttribute('transform',
+        `translate(0 ${(slot + drop).toFixed(2)}) translate(${cx} ${cy}) scale(${sc.toFixed(4)}) translate(${-cx} ${-cy})`);
+      el.style.opacity = clamp((f - (c.rank - 0.9)) / 0.6).toFixed(3);
+      el.style.filter = `brightness(${(0.4 + 0.6 * lit).toFixed(3)})`;
       if (c.soft) {
-        const kr = Math.max(1 - easeBack(raw), 0);       // se acuesta con un leve rebote
-        const th = c.tilt * kr;                          // ángulo de cámara sobre la cara (grados)
-        const s = Math.sin(th * Math.PI / 180);          // achatamiento de la cara por perspectiva
+        const kr = Math.max(1 - easeBack(raw), 0);                       // se acuesta con un leve rebote
+        const th = c.tilt * kr;
+        const sn = Math.sin(th * Math.PI / 180);
         const fx = +el.dataset.fcx, fy = +el.dataset.fcy;
         const face = el.querySelector('.face'), edge = el.querySelector('.edge');
-        face.setAttribute('transform', `translate(${fx} ${fy}) scale(1 ${s}) rotate(${c.spin * kr}) translate(${-fx} ${-fy})`);
+        face.setAttribute('transform', `translate(${fx} ${fy}) scale(1 ${sn}) rotate(${c.spin * kr}) translate(${-fx} ${-fy})`);
         face.style.opacity = clamp((th - 5) / 20).toFixed(3);
-        const rot = c.rest + 6 * kr;
-        edge.setAttribute('transform', `translate(${cx} ${cy}) rotate(${rot}) translate(${-cx} ${-cy})`);
+        edge.setAttribute('transform', `translate(${cx} ${cy}) rotate(${c.rest + 6 * kr}) translate(${-cx} ${-cy})`);
         edge.style.opacity = (1 - clamp((th - 6) / 22)).toFixed(3);
-        el.setAttribute('transform', `translate(${c.x * k} ${c.y * k})`);
-        // las blandas aparecen justo antes de su turno, para que no se amontonen al inicio
-        el.style.opacity = clamp((f - (c.rank - 0.7)) / 0.5).toFixed(3);
-      } else {
-        el.setAttribute('transform',
-          `translate(${c.x * k} ${c.y * k}) translate(${cx} ${cy}) rotate(${c.r * k}) translate(${-cx} ${-cy})`);
-        el.style.opacity = (0.5 + 0.5 * clamp(t * 1.6)).toFixed(3);
+      }
+      if (act > bestAct) {
+        bestAct = act; best = c.rank;
+        const b = (el.querySelector('.edge') || el).getBBox();
+        bestY = oy + (cy + slot) * s; bestX = ox + (b.x + b.width) * s;
       }
     });
+
+    // texto de cada etapa: solo se ve el de la capa activa; en escritorio sube/baja hasta quedar a la altura de su capa
+    panels.forEach((p, i) => {
+      const act = clamp((0.6 - Math.abs(f - (i + 1.2))) / 0.2);
+      p.style.opacity = act.toFixed(3);
+      let dy = 0;
+      const r = sections[i].getBoundingClientRect();
+      if (wide) {
+        const slotY = oy + ((+layers[i].dataset.cy) + (2.5 - i) * G * gap) * s;
+        dy = slotY - (r.top + r.height / 2);
+      } else {
+        dy = (innerHeight - 24 - p.offsetHeight / 2) - (r.bottom - 36 - p.offsetHeight / 2);   // en celular, pegado abajo
+      }
+      p.style.transform = `translateY(${dy.toFixed(1)}px)`;
+      if (wide && i === best && leader) {
+        const pr = p.getBoundingClientRect();
+        leader.style.opacity = bestAct.toFixed(3);
+        leader.style.left = (bestX + 14) + 'px';
+        leader.style.top = bestY + 'px';
+        leader.style.width = Math.max(0, pr.left - 14 - (bestX + 14)) + 'px';
+      }
+    });
+    if (!wide || best < 0 || bestAct <= 0) leader && (leader.style.opacity = 0);
+
     const fade = clamp((f - 6.3) / 0.7);               // tras "¿Con hambre?" la burger se apaga
     svg.style.opacity = (1 - 0.82 * fade).toFixed(3);
     glow.style.setProperty('--glow', (Math.pow(clamp((f - 5) / 1.2), 2) * (1 - 0.8 * fade)).toFixed(3));

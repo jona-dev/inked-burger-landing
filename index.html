@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inked Burger · Burgers en Tandil</title>
+<meta name="description" content="Inked Burger, hamburguesas en Tandil. Mirá cómo se arma tu próxima burger.">
+<style>
+  :root{
+    --bg:#1a0f0a; --bg2:#2a1710; --cream:#fff3dc; --amber:#ffb627; --red:#e63e2b; --muted:#d9c3a5;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+    background:radial-gradient(ellipse at 50% 40%,var(--bg2),var(--bg) 70%) fixed;
+    color:var(--cream); line-height:1.55; overflow-x:hidden;
+  }
+  /* ---------- Fondo: la hamburguesa ---------- */
+  #burger-bg{
+    position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; overflow:visible;
+  }
+  #burger-bg .layer{will-change:transform,opacity}
+  .glow{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(circle at 50% 52%,rgba(255,182,39,.18),transparent 45%);
+    opacity:var(--glow,0)}
+  main{position:relative;z-index:1}
+
+  /* ---------- Nav ---------- */
+  header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;
+    padding:14px clamp(16px,4vw,48px);background:linear-gradient(rgba(26,15,10,.85),transparent)}
+  .logo{font-weight:900;letter-spacing:.04em;font-size:1.25rem;color:var(--amber);text-decoration:none}
+  .logo span{color:var(--cream)}
+  nav a{color:var(--cream);text-decoration:none;margin-left:22px;font-weight:600;font-size:.95rem;opacity:.85}
+  nav a:hover{opacity:1;color:var(--amber)}
+  @media(max-width:640px){nav a:not(.btn){display:none}}
+
+  /* ---------- Layout ---------- */
+  section{min-height:60vh;display:flex;flex-direction:column;justify-content:center;
+    padding:110px clamp(18px,6vw,80px) 70px}
+  .panel{background:rgba(26,15,10,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    border:1px solid rgba(255,182,39,.2);border-radius:22px;padding:clamp(20px,3vw,36px);max-width:560px}
+  .right{align-self:flex-end}
+  .center{align-self:center;text-align:center;max-width:760px}
+  h1{font-size:clamp(2.6rem,8vw,6rem);line-height:.95;font-weight:900;text-transform:uppercase;
+    text-shadow:0 4px 30px rgba(0,0,0,.6)}
+  h1 em{color:var(--amber);font-style:normal}
+  h2{font-size:clamp(1.8rem,4.5vw,3rem);font-weight:900;text-transform:uppercase;margin-bottom:14px}
+  h2 em{color:var(--amber);font-style:normal}
+  p.lead{font-size:clamp(1.05rem,2vw,1.3rem);color:var(--muted);max-width:520px;margin:18px 0 28px;
+    text-shadow:0 2px 12px rgba(0,0,0,.7)}
+  .btn{display:inline-block;background:var(--amber);color:#2a1710;font-weight:800;text-decoration:none;
+    padding:14px 28px;border-radius:999px;transition:.2s;box-shadow:0 8px 24px rgba(255,182,39,.3)}
+  .btn:hover{transform:translateY(-2px) scale(1.03);background:#ffc94d}
+  nav .btn{padding:9px 18px;margin-left:22px;color:#2a1710;opacity:1}
+  .btn.ghost{background:transparent;color:var(--cream);border:2px solid var(--cream);box-shadow:none;margin:6px 0 0 0}
+  .btn{margin:6px 10px 0 0}
+  .hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:var(--muted);font-size:.85rem;
+    animation:bob 1.6s ease-in-out infinite;text-align:center}
+  @keyframes bob{50%{transform:translate(-50%,8px)}}
+  #inicio{position:relative}
+
+  /* menu */
+  .menu{display:grid;gap:14px;margin-top:10px}
+  .item{display:flex;justify-content:space-between;gap:16px;border-bottom:1px dashed rgba(255,243,220,.2);padding-bottom:12px}
+  .item h3{font-size:1.1rem}
+  .item p{color:var(--muted);font-size:.9rem}
+  .price{font-weight:900;color:var(--amber);white-space:nowrap}
+
+  /* ingredientes */
+  .tags{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+  .tags span{padding:8px 16px;border-radius:999px;background:rgba(255,182,39,.14);border:1px solid rgba(255,182,39,.35);font-weight:600}
+
+  @media(max-width:899px){.panel{background:rgba(26,15,10,.58)}}
+  @media(min-width:900px){
+    .panel{max-width:min(440px,38vw)}
+    .center{align-self:flex-start;text-align:left;max-width:min(440px,38vw)}
+    .center .tags{justify-content:flex-start}
+    #inicio>div:first-child{max-width:40vw}
+  }
+  .kicker{display:block;color:var(--amber);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;margin-bottom:8px}
+  .stage .panel{background:rgba(26,15,10,.5)}
+  .stage .lead{margin:6px 0 0}
+  #inicio{min-height:70vh}
+  .cta,#menu,#visitanos{min-height:80vh}
+  .left{align-self:flex-start}
+  .cta{align-items:center;text-align:center}
+  .cta h2{font-size:clamp(2.6rem,8vw,6rem);line-height:.95;text-shadow:0 4px 30px rgba(0,0,0,.7)}
+  .cta .lead{margin-left:auto;margin-right:auto}
+  @media(max-width:899px){
+    .stage{justify-content:flex-end;padding-bottom:36px}
+    .stage .panel{align-self:center;max-width:none;width:100%}
+    .cta{justify-content:flex-end;padding-bottom:60px}
+  }
+  footer{position:relative;z-index:1;text-align:center;padding:30px;color:var(--muted);font-size:.85rem;
+    background:rgba(26,15,10,.85)}
+  .info{display:grid;gap:6px;color:var(--muted);margin:14px 0 22px}
+  .info b{color:var(--cream)}
+
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hint{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="glow"></div>
+
+<!-- Hamburguesa real, en capas (fotos en /img). El JS separa/junta las capas según el scroll -->
+<svg id="burger-bg" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <g filter="drop-shadow(0 18px 30px rgba(0,0,0,.55))">
+    <g class="layer" data-name="bun-bottom"><image href="img/bun-bottom.png" x="91.0" y="389.5" width="411.0" height="50.0"/></g>
+    <g class="layer" data-name="patty"><image href="img/patty.png" x="99.0" y="319.5" width="417.0" height="71.5"/></g>
+    <g class="layer soft" data-name="cheddar" data-fcx="300.0" data-fcy="315.5"><g class="face"><image href="img/cheddar-top.png" x="146.8" y="162.3" width="306.4" height="306.4"/></g><g class="edge"><image href="img/cheddar.png" x="80.0" y="309.0" width="440.0" height="33.0"/></g></g>
+    <g class="layer soft" data-name="onion" data-fcx="300.0" data-fcy="304.0"><g class="face"><image href="img/onion-top.png" x="137.2" y="139.8" width="325.6" height="328.4"/></g><g class="edge"><image href="img/onion.png" x="85.0" y="290.0" width="430.0" height="28.5"/></g></g>
+    <g class="layer soft" data-name="mayo" data-fcx="300.0" data-fcy="285.0"><g class="face"><image href="img/mayo-top.png" x="148.8" y="132.6" width="302.5" height="304.7"/></g><g class="edge"><image href="img/mayo.png" x="80.0" y="279.0" width="440.0" height="30.0"/></g></g>
+    <g class="layer" data-name="bun-top"><image href="img/bun-top.png" x="83.5" y="162.5" width="429.0" height="119.5"/></g>
+  </g>
+</svg>
+
+<header>
+  <a class="logo" href="#inicio">INKED <span>BURGER</span></a>
+  <nav><a href="#menu">Menú</a><a href="#pan">Ingredientes</a><a href="#visitanos">Visitanos</a><a class="btn" href="#pedir">Pedí ahora</a></nav>
+</header>
+
+<main>
+  <section id="inicio">
+    <div>
+      <h1>Armada<br>con <em>tinta</em></h1>
+      <p class="lead">Burgers en Tandil con carne, cheddar, cebolla picadita y salsa de la casa. Scrolleá y mirá cómo se arma la tuya.</p>
+      <a class="btn" href="#menu">Ver el menú</a>
+    </div>
+    <div class="hint">↓ bajá para armarla</div>
+  </section>
+
+  <section class="stage" id="pan">
+    <div class="panel right"><span class="kicker">01 · La base</span><h2>Pan <em>tostado</em></h2><p class="lead">Tostado en plancha, suave por dentro y firme para aguantar todo lo que viene.</p></div>
+  </section>
+  <section class="stage" id="carne">
+    <div class="panel left"><span class="kicker">02 · El corazón</span><h2>La <em>carne</em></h2><p class="lead">Bien sellada, jugosa, con el punto justo.</p></div>
+  </section>
+  <section class="stage" id="cheddar">
+    <div class="panel right"><span class="kicker">03 · Derretido</span><h2>Cheddar <em>a lo grande</em></h2><p class="lead">Una feta que se derrite sobre la carne y cae por los costados.</p></div>
+  </section>
+  <section class="stage" id="cebolla">
+    <div class="panel left"><span class="kicker">04 · Crocante y fresca</span><h2>Cebolla <em>picadita</em></h2><p class="lead">Cortada chiquita para que esté en cada bocado.</p></div>
+  </section>
+  <section class="stage" id="salsa">
+    <div class="panel right"><span class="kicker">05 · La firma</span><h2>La <em>salsa</em></h2><p class="lead">Cremosa, suave y con carácter: lo que une todo.</p></div>
+  </section>
+  <section class="stage" id="tapa">
+    <div class="panel left"><span class="kicker">06 · El cierre</span><h2>Y se <em>cierra</em></h2><p class="lead">Pan arriba, y lista para comer.</p></div>
+  </section>
+  <section class="cta" id="pedir">
+    <div class="center-block">
+      <h2>¿Con <em>hambre?</em></h2>
+      <p class="lead" style="margin:10px auto 26px">Pedila por WhatsApp y armamos la tuya. Burgers en Tandil.</p>
+      <a class="btn" href="https://wa.link/gdwyib" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+      <a class="btn ghost" href="#visitanos">Cómo llegar</a>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="panel right">
+      <h2>El <em>menú</em></h2>
+      <p style="color:var(--muted);font-size:.85rem;margin-bottom:6px">Precios y productos de ejemplo, a confirmar con el local.</p>
+      <div class="menu">
+        <div class="item"><div><h3>La Clásica</h3><p>Carne, cheddar, cebolla picada y salsa de la casa.</p></div><span class="price">$9.500</span></div>
+        <div class="item"><div><h3>La Doble Inked</h3><p>Doble carne, doble cheddar, cebolla picada y salsa de la casa.</p></div><span class="price">$12.800</span></div>
+        <div class="item"><div><h3>La Patagónica</h3><p>Carne, cheddar, cebolla caramelizada y salsa.</p></div><span class="price">$11.900</span></div>
+        <div class="item"><div><h3>Papas rústicas</h3><p>Con cheddar y verdeo.</p></div><span class="price">$5.200</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visitanos">
+    <div class="panel">
+      <h2>Vi<em>sitanos</em></h2>
+      <div class="info">
+        <div><b>Ciudad:</b> Tandil, Buenos Aires</div>
+        <div><b>Dirección:</b> a confirmar</div>
+        <div><b>Horario:</b> a confirmar</div>
+        <div><b>Instagram:</b> <a href="https://www.instagram.com/inkedburger/" target="_blank" rel="noopener" style="color:var(--amber)">@inkedburger</a></div>
+        <div><b>WhatsApp:</b> <a href="https://wa.link/gdwyib" target="_blank" rel="noopener" style="color:var(--amber)">escribinos</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Inked Burger · Tandil · <a href="https://www.instagram.com/inkedburger/" target="_blank" rel="noopener" style="color:var(--amber)">@inkedburger</a><br>
+  <small>Propuesta de diseño. Fotos provisorias de Wikimedia Commons hasta contar con las del local: hamburguesa, National Cancer Institute (dominio público); cebolla, Tiia Monto (CC BY-SA 3.0); mayonesa, Stacy Spensley (CC BY 2.0); cheddar, Cheeseburger (dominio público). Menú, precios, dirección y horarios de ejemplo.</small></footer>
+
+<script>
+(() => {
+  const layers = [...document.querySelectorAll('#burger-bg .layer')];
+  const glow = document.querySelector('.glow');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Posición "desarmada" (x, y, rotación) y turno de llegada de cada capa (0 = primera en caer).
+  // Todo converge a 0,0,0 al armarse. Las unidades son las del viewBox del SVG.
+  // x, y: desplazamiento inicial · r: giro inicial (grados)
+  // Capas blandas (soft): caen vistas desde arriba (tilt = ángulo inicial de la cámara sobre la cara)
+  // y se van acostando hasta quedar de perfil. spin = giro de la cara dentro de su plano.
+  // rest: giro final mínimo, para que no queden como barras perfectamente rectas.
+  const cfg = {
+    'bun-bottom': { x:  70, y:  106, r:  5, rank: 0 },
+    'patty':      { x: -150, y:  -20, r: -4, rank: 1 },
+    'cheddar':    { x:  90, y:  -74, rank: 2, soft: true, tilt: 62, spin:  40, rest:  0.9 },
+    'onion':      { x: -90, y: -110, rank: 3, soft: true, tilt: 58, spin:  25, rest: -0.7 },
+    'mayo':       { x:  70, y: -149, rank: 4, soft: true, tilt: 64, spin: 110, rest:  0.6 },
+    'bun-top':    { x:   0, y: -172, r: -6, rank: 5 },
+  };
+  // Los ingredientes que faltan llegar flotan siempre POR ENCIMA de lo ya apilado (solo el pan de abajo
+  // parte más abajo, porque sube a su lugar). Así nunca tapan a los que ya aterrizaron.
+  // centro de cada capa (eje de giro). Las blandas giran su canto alrededor de su propio centro.
+  layers.forEach(el => {
+    const t = el.querySelector('.edge') || el, b = t.getBBox();
+    el.dataset.cx = b.x + b.width / 2; el.dataset.cy = b.y + b.height / 2;
+  });
+    const ease = t => 1 - Math.pow(1 - t, 3);
+  // con rebote leve: pasa un poco de largo y vuelve (los ingredientes blandos "se acomodan")
+  const easeBack = t => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+  const clamp = v => Math.max(0, Math.min(1, v));
+
+  // f = scroll medido en pantallas (0 = tope). La capa de rank i aterriza en f = i + 1.05,
+  // justo cuando llega el texto de su etapa. Las capas blandas aparecen un poco antes de su turno.
+  const svg = document.getElementById('burger-bg');
+  let target = 0, current = 0;
+  const readScroll = () => { target = scrollY / (innerHeight * 0.6); };
+
+  const render = f => {
+    layers.forEach(el => {
+      const c = cfg[el.dataset.name];
+      const st = Math.max(0, c.rank - 0.4), en = c.rank + 1.05;
+      const raw = clamp((f - st) / (en - st));
+      const t = ease(raw);
+      const k = 1 - t;                                   // posición: sin rebote
+      const cx = +el.dataset.cx, cy = +el.dataset.cy;
+      if (c.soft) {
+        const kr = Math.max(1 - easeBack(raw), 0);       // se acuesta con un leve rebote
+        const th = c.tilt * kr;                          // ángulo de cámara sobre la cara (grados)
+        const s = Math.sin(th * Math.PI / 180);          // achatamiento de la cara por perspectiva
+        const fx = +el.dataset.fcx, fy = +el.dataset.fcy;
+        const face = el.querySelector('.face'), edge = el.querySelector('.edge');
+        face.setAttribute('transform', `translate(${fx} ${fy}) scale(1 ${s}) rotate(${c.spin * kr}) translate(${-fx} ${-fy})`);
+        face.style.opacity = clamp((th - 5) / 20).toFixed(3);
+        const rot = c.rest + 6 * kr;
+        edge.setAttribute('transform', `translate(${cx} ${cy}) rotate(${rot}) translate(${-cx} ${-cy})`);
+        edge.style.opacity = (1 - clamp((th - 6) / 22)).toFixed(3);
+        el.setAttribute('transform', `translate(${c.x * k} ${c.y * k})`);
+        // las blandas aparecen justo antes de su turno, para que no se amontonen al inicio
+        el.style.opacity = clamp((f - (c.rank - 0.7)) / 0.5).toFixed(3);
+      } else {
+        el.setAttribute('transform',
+          `translate(${c.x * k} ${c.y * k}) translate(${cx} ${cy}) rotate(${c.r * k}) translate(${-cx} ${-cy})`);
+        el.style.opacity = (0.5 + 0.5 * clamp(t * 1.6)).toFixed(3);
+      }
+    });
+    const fade = clamp((f - 6.3) / 0.7);               // tras "¿Con hambre?" la burger se apaga
+    svg.style.opacity = (1 - 0.82 * fade).toFixed(3);
+    glow.style.setProperty('--glow', (Math.pow(clamp((f - 5) / 1.2), 2) * (1 - 0.8 * fade)).toFixed(3));
+  };
+
+  const loop = () => {
+    current += (target - current) * (reduce ? 1 : 0.12);   // suavizado al bajar y al subir
+    if (Math.abs(target - current) < 0.0005) current = target;
+    render(current);
+    requestAnimationFrame(loop);
+  };
+
+  addEventListener('scroll', readScroll, { passive: true });
+  addEventListener('resize', readScroll);
+  readScroll(); current = target; loop();
+})();
+</script>
+</body>
+</html>

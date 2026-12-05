@@ -111,13 +111,14 @@
 
 <!-- Hamburguesa real, en capas (fotos en /img). El JS separa/junta las capas según el scroll -->
 <svg id="burger-bg" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-  <g filter="drop-shadow(0 18px 30px rgba(0,0,0,.55))">
-    <g class="layer" data-name="bun-bottom"><image href="img/bun-bottom.png" x="91.0" y="389.5" width="411.0" height="50.0"/></g>
-    <g class="layer" data-name="patty"><image href="img/patty.png" x="99.0" y="319.5" width="417.0" height="71.5"/></g>
-    <g class="layer soft" data-name="cheddar" data-fcx="300.0" data-fcy="315.5"><g class="face"><image href="img/cheddar-top.png" x="146.8" y="162.3" width="306.4" height="306.4"/></g><g class="edge"><image href="img/cheddar.png" x="80.0" y="309.0" width="440.0" height="33.0"/></g></g>
-    <g class="layer soft" data-name="onion" data-fcx="300.0" data-fcy="304.0"><g class="face"><image href="img/onion-top.png" x="137.2" y="139.8" width="325.6" height="328.4"/></g><g class="edge"><image href="img/onion.png" x="85.0" y="290.0" width="430.0" height="28.5"/></g></g>
-    <g class="layer soft" data-name="mayo" data-fcx="300.0" data-fcy="285.0"><g class="face"><image href="img/mayo-top.png" x="148.8" y="132.6" width="302.5" height="304.7"/></g><g class="edge"><image href="img/mayo.png" x="80.0" y="279.0" width="440.0" height="30.0"/></g></g>
-    <g class="layer" data-name="bun-top"><image href="img/bun-top.png" x="83.5" y="162.5" width="429.0" height="119.5"/></g>
+  <g filter="drop-shadow(0 18px 26px rgba(0,0,0,.5))">
+    <g class="layer" data-name="bun-bottom"><image href="img/bun-bottom.webp" x="140.0" y="325.7" width="320" height="208.5"/></g>
+    <g class="layer" data-name="mayo"><image href="img/mayo.webp" x="150.0" y="315.1" width="300" height="185.8"/></g>
+    <g class="layer" data-name="patty"><image href="img/patty.webp" x="135.0" y="291.7" width="330" height="184.6"/></g>
+    <g class="layer" data-name="cheddar"><image href="img/cheddar.webp" x="120.0" y="264.9" width="360" height="186.1"/></g>
+    <g class="layer" data-name="onion"><image href="img/onion.webp" x="160.0" y="250.3" width="280" height="187.3"/></g>
+    <g class="layer" data-name="bun-top"><image href="img/bun-top.webp" x="140.0" y="152.0" width="320" height="256.0"/></g>
+    <g id="full" style="opacity:0"><image href="img/completa.webp" x="135.0" y="220.7" width="330" height="278.5"/></g>
   </g>
 </svg>
 
@@ -140,20 +141,20 @@
   <section class="stage" id="pan">
     <div class="panel right"><span class="kicker">01 · La base</span><h2>Pan <em>tostado</em></h2><p class="lead">Tostado en plancha, suave por dentro y firme para aguantar todo lo que viene.</p></div>
   </section>
+  <section class="stage" id="salsa">
+    <div class="panel left"><span class="kicker">02 · La firma</span><h2>La <em>salsa</em></h2><p class="lead">Cremosa, suave y con carácter: lo que une todo.</p></div>
+  </section>
   <section class="stage" id="carne">
-    <div class="panel left"><span class="kicker">02 · El corazón</span><h2>La <em>carne</em></h2><p class="lead">Bien sellada, jugosa, con el punto justo.</p></div>
+    <div class="panel right"><span class="kicker">03 · El corazón</span><h2>La <em>carne</em></h2><p class="lead">Bien sellada, jugosa, con el punto justo.</p></div>
   </section>
   <section class="stage" id="cheddar">
-    <div class="panel right"><span class="kicker">03 · Derretido</span><h2>Cheddar <em>a lo grande</em></h2><p class="lead">Una feta que se derrite sobre la carne y cae por los costados.</p></div>
+    <div class="panel left"><span class="kicker">04 · Derretido</span><h2>Cheddar <em>a lo grande</em></h2><p class="lead">Una feta que se derrite sobre la carne y cae por los costados.</p></div>
   </section>
   <section class="stage" id="cebolla">
-    <div class="panel left"><span class="kicker">04 · Crocante y fresca</span><h2>Cebolla <em>picadita</em></h2><p class="lead">Cortada chiquita para que esté en cada bocado.</p></div>
-  </section>
-  <section class="stage" id="salsa">
-    <div class="panel right"><span class="kicker">05 · La firma</span><h2>La <em>salsa</em></h2><p class="lead">Cremosa, suave y con carácter: lo que une todo.</p></div>
+    <div class="panel right"><span class="kicker">05 · Crocante y fresca</span><h2>Cebolla <em>picadita</em></h2><p class="lead">Cortada chiquita para que esté en cada bocado.</p></div>
   </section>
   <section class="stage" id="tapa">
-    <div class="panel left"><span class="kicker">06 · El cierre</span><h2>Y se <em>cierra</em></h2><p class="lead">Pan arriba, y lista para comer.</p></div>
+    <div class="panel left"><span class="kicker">06 · El cierre</span><h2>Y se <em>cierra</em></h2><p class="lead">Pan de sésamo arriba, y lista para comer.</p></div>
   </section>
   <section class="cta" id="pedir">
     <div class="center-block">
@@ -192,7 +193,7 @@
 </main>
 
 <footer>© 2026 Inked Burger · Tandil · <a href="https://www.instagram.com/inkedburger/" target="_blank" rel="noopener" style="color:var(--amber)">@inkedburger</a><br>
-  <small>Propuesta de diseño. Fotos provisorias de Wikimedia Commons hasta contar con las del local: hamburguesa, National Cancer Institute (dominio público); cebolla, Tiia Monto (CC BY-SA 3.0); mayonesa, Stacy Spensley (CC BY 2.0); cheddar, Cheeseburger (dominio público). Menú, precios, dirección y horarios de ejemplo.</small></footer>
+  <small>Propuesta de diseño. Imágenes de ingredientes provisorias, generadas con IA, hasta contar con las fotos del local. Menú, precios, dirección y horarios de ejemplo.</small></footer>
 
 <script>
 (() => {
@@ -200,33 +201,35 @@
   const glow = document.querySelector('.glow');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Burger "abierta" en vertical, al estilo de las landing de producto:
-  //  - cada capa baja desde arriba (solo en vertical, con un asentamiento suave) hasta su lugar;
-  //  - mientras se arma, la capa de la etapa actual queda brillante y el resto se atenúa;
-  //  - al llegar "Y se cierra" los huecos se cierran y la burger queda armada;
-  //  - en escritorio, una línea une la capa activa con su texto.
-  // Unidades = las del viewBox del SVG (600x600).
-  const G = 28;                                            // separación entre capas abiertas
+  // Burger armada con fotos 3/4 (una por ingrediente), de abajo hacia arriba:
+  //  - cada capa baja desde arriba y se queda flotando justo sobre la pila mientras es "la de la etapa";
+  //  - al llegar la siguiente etapa se apoya en la pila y la nueva pasa a ser la activa;
+  //  - la activa brilla y las ya apiladas se atenúan; en escritorio una línea la une con su texto;
+  //  - en "Y se cierra" todo se apoya y se funde con la foto de la burger completa.
+  // Unidades = las del viewBox del SVG (600x600). `w` es el ancho de cada foto, `off` cuánto sube su centro
+  // respecto del centro del pan de abajo cuando ya está apoyada.
+  const HOVER = 78;                                        // altura a la que flota la capa activa sobre su lugar
   const cfg = {
-    'bun-bottom': { rank: 0, from:  0 },                   // el pan de abajo solo aparece; el resto baja
-    'patty':      { rank: 1, from: -130 },
-    'cheddar':    { rank: 2, from: -130, soft: true, tilt: 52, spin:  40, rest:  0.9 },
-    'onion':      { rank: 3, from: -130, soft: true, tilt: 48, spin:  25, rest: -0.7 },
-    'mayo':       { rank: 4, from: -130, soft: true, tilt: 54, spin: 110, rest:  0.6 },
-    'bun-top':    { rank: 5, from: -130 },
+    'bun-bottom': { rank: 0, from:   0, r:  0 },
+    'mayo':       { rank: 1, from: -130, r: -3 },
+    'patty':      { rank: 2, from: -130, r:  3 },
+    'cheddar':    { rank: 3, from: -130, r: -3 },
+    'onion':      { rank: 4, from: -130, r:  4 },
+    'bun-top':    { rank: 5, from: -130, r: -2 },
   };
   layers.forEach(el => {
-    const t = el.querySelector('.edge') || el, b = t.getBBox();
+    const b = el.getBBox();
     el.dataset.cx = b.x + b.width / 2; el.dataset.cy = b.y + b.height / 2;
+    el.dataset.right = b.x + b.width;
   });
   const ease = t => 1 - Math.pow(1 - t, 3);
   const easeSettle = t => { const c1 = 0.9, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
-  const easeBack = t => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
   const clamp = v => Math.max(0, Math.min(1, v));
 
-  // f = scroll medido en "pantallas de etapa" (0 = tope). La capa de rank i aterriza en f = i + 1.05,
+  // f = scroll medido en "pantallas de etapa" (0 = tope). La capa de rank i aterriza (flotando) en f = i + 1.05,
   // justo cuando llega el texto de su etapa.
   const svg = document.getElementById('burger-bg');
+  const full = document.getElementById('full');
   const leader = document.getElementById('leader');
   const panels = [...document.querySelectorAll('.stage .panel')];
   const sections = panels.map(p => p.parentElement);
@@ -236,55 +239,48 @@
   const render = f => {
     const wide = innerWidth >= 900;
     const s = Math.min(innerWidth, innerHeight) / 600;                 // escala del viewBox (meet)
-    // la burger se corre a la izquierda en escritorio mientras se arma, y vuelve al centro en el cierre
-    const shift = wide ? -innerWidth * 0.22 * ease(clamp(f / 0.9)) * (1 - ease(clamp((f - 6.3) / 0.8))) : 0;
-    const lift = wide ? 0 : -innerHeight * 0.2 * ease(clamp(f / 0.9)) * (1 - ease(clamp((f - 6.3) / 0.8)));  // en celular sube para dejar lugar al texto
+    const back = 1 - ease(clamp((f - 6.3) / 0.8));                      // 0 al llegar al cierre final
+    const shift = wide ? -innerWidth * 0.22 * ease(clamp(f / 0.9)) * back : 0;
+    const lift = wide ? 0 : -innerHeight * 0.2 * ease(clamp(f / 0.9)) * back;
     svg.style.transform = `translate(${shift.toFixed(1)}px, ${lift.toFixed(1)}px)`;
-    const gap = 1 - ease(clamp((f - 6.0) / 0.6));                        // 1 = abierta, 0 = cerrada
     const ox = (innerWidth - 600 * s) / 2 + shift, oy = (innerHeight - 600 * s) / 2 + lift;
+    const closing = ease(clamp((f - 6.0) / 0.55));                      // 0 = armando, 1 = cerrada
     let best = -1, bestAct = 0, bestY = 0, bestX = 0;
 
     layers.forEach(el => {
       const c = cfg[el.dataset.name];
       const st = Math.max(0, c.rank - 0.4), en = c.rank + 1.05;
       const raw = clamp((f - st) / (en - st));
-      const slot = (2.5 - c.rank) * G * gap;                             // posición en la burger abierta
-      const drop = c.from * (1 - easeSettle(raw));                       // viene desde arriba, con asentamiento
       const cx = +el.dataset.cx, cy = +el.dataset.cy;
       const d = f - (c.rank + 1.2);
-      const act = clamp((0.6 - Math.abs(d)) / 0.2);                      // 1 = es la capa de la etapa actual
-      const lit = Math.max(act, 1 - gap);                                // al cerrarse, todas brillan
-      const sc = 1 + 0.025 * act;
+      const act = clamp((0.6 - Math.abs(d)) / 0.2);                      // 1 = capa de la etapa actual
+      // se apoya en la pila cuando llega la etapa siguiente (o al cerrar)
+      const rest = c.rank === 5 ? closing : ease(clamp((f - (c.rank + 1.55)) / 0.55));
+      const hover = HOVER * (1 - rest);
+      const drop = c.from * (1 - easeSettle(raw));                       // viene desde arriba, con asentamiento
+      const rot = c.r * (1 - ease(raw));
+      const lit = Math.max(act, closing);
+      const sc = 1 + 0.02 * act;
       el.setAttribute('transform',
-        `translate(0 ${(slot + drop).toFixed(2)}) translate(${cx} ${cy}) scale(${sc.toFixed(4)}) translate(${-cx} ${-cy})`);
-      el.style.opacity = clamp((f - (c.rank - 0.9)) / 0.6).toFixed(3);
-      el.style.filter = `brightness(${(0.4 + 0.6 * lit).toFixed(3)})`;
-      if (c.soft) {
-        const kr = Math.max(1 - easeBack(raw), 0);                       // se acuesta con un leve rebote
-        const th = c.tilt * kr;
-        const sn = Math.sin(th * Math.PI / 180);
-        const fx = +el.dataset.fcx, fy = +el.dataset.fcy;
-        const face = el.querySelector('.face'), edge = el.querySelector('.edge');
-        face.setAttribute('transform', `translate(${fx} ${fy}) scale(1 ${sn}) rotate(${c.spin * kr}) translate(${-fx} ${-fy})`);
-        face.style.opacity = clamp((th - 5) / 20).toFixed(3);
-        edge.setAttribute('transform', `translate(${cx} ${cy}) rotate(${c.rest + 6 * kr}) translate(${-cx} ${-cy})`);
-        edge.style.opacity = (1 - clamp((th - 6) / 22)).toFixed(3);
-      }
+        `translate(0 ${(-hover + drop).toFixed(2)}) translate(${cx} ${cy}) rotate(${rot.toFixed(2)}) scale(${sc.toFixed(4)}) translate(${-cx} ${-cy})`);
+      el.style.opacity = (clamp((f - (c.rank - 0.9)) / 0.6) * (1 - closing)).toFixed(3);
+      el.style.filter = `brightness(${(0.74 + 0.26 * lit).toFixed(3)})`;
       if (act > bestAct) {
         bestAct = act; best = c.rank;
-        const b = (el.querySelector('.edge') || el).getBBox();
-        bestY = oy + (cy + slot) * s; bestX = ox + (b.x + b.width) * s;
+        bestY = oy + (cy - hover) * s; bestX = ox + (+el.dataset.right - (+el.dataset.right - cx) * 0.25) * s;
       }
     });
+    full.style.opacity = closing.toFixed(3);
 
     // texto de cada etapa: solo se ve el de la capa activa; en escritorio sube/baja hasta quedar a la altura de su capa
     panels.forEach((p, i) => {
       const act = clamp((0.6 - Math.abs(f - (i + 1.2))) / 0.2);
       p.style.opacity = act.toFixed(3);
-      let dy = 0;
       const r = sections[i].getBoundingClientRect();
+      let dy;
       if (wide) {
-        const slotY = oy + ((+layers[i].dataset.cy) + (2.5 - i) * G * gap) * s;
+        const el = layers[i], hv = HOVER * (1 - (i === 5 ? closing : ease(clamp((f - (i + 1.55)) / 0.55))));
+        const slotY = oy + (+el.dataset.cy - hv) * s;
         dy = slotY - (r.top + r.height / 2);
       } else {
         dy = (innerHeight - 24 - p.offsetHeight / 2) - (r.bottom - 36 - p.offsetHeight / 2);   // en celular, pegado abajo

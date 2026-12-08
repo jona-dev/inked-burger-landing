@@ -98,6 +98,7 @@
   #burger-bg{will-change:transform,opacity}
   .stage .panel{will-change:transform,opacity}
   @media(min-width:900px){#leader{display:block}.stage .panel.left{align-self:flex-end}}
+  .foto{display:block;width:100%;height:auto;max-height:34vh;object-fit:cover;object-position:50% 55%;border-radius:14px;margin:0 0 16px}
   footer{position:relative;z-index:1;text-align:center;padding:30px;color:var(--muted);font-size:.85rem;
     background:rgba(26,15,10,.85)}
   .info{display:grid;gap:6px;color:var(--muted);margin:14px 0 22px}
@@ -113,13 +114,12 @@
 <!-- Hamburguesa real, en capas (fotos en /img). El JS separa/junta las capas según el scroll -->
 <svg id="burger-bg" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
   <g filter="drop-shadow(0 18px 26px rgba(0,0,0,.5))">
-    <g class="layer" data-name="bun-bottom"><image href="img/bun-bottom.webp" x="140.0" y="325.7" width="320" height="208.5"/></g>
-    <g class="layer" data-name="mayo"><image href="img/mayo.webp" x="150.0" y="315.1" width="300" height="185.8"/></g>
-    <g class="layer" data-name="patty"><image href="img/patty.webp" x="135.0" y="291.7" width="330" height="184.6"/></g>
-    <g class="layer" data-name="cheddar"><image href="img/cheddar.webp" x="120.0" y="264.9" width="360" height="186.1"/></g>
-    <g class="layer" data-name="onion"><image href="img/onion.webp" x="160.0" y="250.3" width="280" height="187.3"/></g>
-    <g class="layer" data-name="bun-top"><image href="img/bun-top.webp" x="140.0" y="152.0" width="320" height="256.0"/></g>
-    <g id="full" style="opacity:0"><image href="img/completa.webp" x="114.0" y="188.0" width="372" height="314.0"/></g>
+    <g class="layer" data-name="bun-bottom"><image href="img/bun-bottom.webp" x="140.0" y="286.5" width="320.0" height="277.0"/></g>
+    <g class="layer" data-name="salsa"><image href="img/salsa.webp" x="159.1" y="311.8" width="256.0" height="205.4"/></g>
+    <g class="layer" data-name="patty"><image href="img/patty.webp" x="150.0" y="279.7" width="300.0" height="206.7"/></g>
+    <g class="layer" data-name="cheddar"><image href="img/cheddar.webp" x="157.0" y="260.7" width="286.0" height="196.6"/></g>
+    <g class="layer" data-name="bun-top"><image href="img/bun-top.webp" x="146.0" y="150.7" width="308.0" height="268.5"/></g>
+    <g id="full" style="opacity:0"><image href="img/completa.webp" x="127.0" y="183.4" width="346.0" height="337.1"/></g>
   </g>
 </svg>
 
@@ -133,29 +133,26 @@
   <section id="inicio">
     <div>
       <h1>Armada<br>con <em>tinta</em></h1>
-      <p class="lead">Burgers en Tandil con carne, cheddar, cebolla picadita y salsa de la casa. Scrolleá y mirá cómo se arma la tuya.</p>
+      <p class="lead">Burgers en Tandil con pan de papa de autor, blend de carnes, cheddar de máxima calidad y salsa Big-Ink. Scrolleá y mirá cómo se arma la tuya.</p>
       <a class="btn" href="#menu">Ver el menú</a>
     </div>
     <div class="hint">↓ bajá para armarla</div>
   </section>
 
   <section class="stage" id="pan">
-    <div class="panel right"><span class="kicker">01 · La base</span><h2>Pan <em>tostado</em></h2><p class="lead">Tostado en plancha, suave por dentro y firme para aguantar todo lo que viene.</p></div>
+    <div class="panel right"><span class="kicker">01 · Receta propia</span><h2>Pan de <em>papa</em></h2><p class="lead">Pan de papa de autor, hecho con receta propia.</p></div>
   </section>
   <section class="stage" id="salsa">
-    <div class="panel left"><span class="kicker">02 · La firma</span><h2>La <em>salsa</em></h2><p class="lead">Cremosa, suave y con carácter: lo que une todo.</p></div>
+    <div class="panel left"><span class="kicker">02 · La firma</span><h2>Salsa <em>Big-Ink</em></h2><p class="lead">Ketchup, mostaza, cebolla picada y los ingredientes secretos de la casa.</p></div>
   </section>
   <section class="stage" id="carne">
-    <div class="panel right"><span class="kicker">03 · El corazón</span><h2>La <em>carne</em></h2><p class="lead">Bien sellada, jugosa, con el punto justo.</p></div>
+    <div class="panel right"><span class="kicker">03 · El corazón</span><h2>Blend de <em>carnes</em></h2><p class="lead">Medallones de 100 g. La burger completa pesa 300 g.</p></div>
   </section>
   <section class="stage" id="cheddar">
-    <div class="panel left"><span class="kicker">04 · Derretido</span><h2>Cheddar <em>a lo grande</em></h2><p class="lead">Una feta que se derrite sobre la carne y cae por los costados.</p></div>
-  </section>
-  <section class="stage" id="cebolla">
-    <div class="panel right"><span class="kicker">05 · Crocante y fresca</span><h2>Cebolla <em>picadita</em></h2><p class="lead">Cortada chiquita para que esté en cada bocado.</p></div>
+    <div class="panel left"><span class="kicker">04 · Derretido</span><h2>Cheddar de <em>máxima calidad</em></h2><p class="lead">Derretido sobre la carne, cayendo por los costados.</p></div>
   </section>
   <section class="stage" id="tapa">
-    <div class="panel left"><span class="kicker">06 · El cierre</span><h2>Y se <em>cierra</em></h2><p class="lead">Pan de sésamo arriba, y lista para comer.</p></div>
+    <div class="panel right"><span class="kicker">05 · El cierre</span><h2>Y se <em>cierra</em></h2><p class="lead">Mega simple: el secreto está en los ingredientes.</p></div>
   </section>
   <section class="cta" id="pedir">
     <div class="center-block">
@@ -169,12 +166,11 @@
   <section id="menu">
     <div class="panel right">
       <h2>El <em>menú</em></h2>
-      <p style="color:var(--muted);font-size:.85rem;margin-bottom:6px">Precios y productos de ejemplo, a confirmar con el local.</p>
+      <img class="foto" src="img/foto-burger.webp" width="880" height="760" loading="lazy" alt="Cheeseburger de Inked Burger recién armada">
       <div class="menu">
-        <div class="item"><div><h3>La Clásica</h3><p>Carne, cheddar, cebolla picada y salsa de la casa.</p></div><span class="price">$9.500</span></div>
-        <div class="item"><div><h3>La Doble Inked</h3><p>Doble carne, doble cheddar, cebolla picada y salsa de la casa.</p></div><span class="price">$12.800</span></div>
-        <div class="item"><div><h3>La Patagónica</h3><p>Carne, cheddar, cebolla caramelizada y salsa.</p></div><span class="price">$11.900</span></div>
-        <div class="item"><div><h3>Papas rústicas</h3><p>Con cheddar y verdeo.</p></div><span class="price">$5.200</span></div>
+        <div class="item"><div><h3>Cheeseburger</h3><p>Pan de papa, blend de carnes, cheddar y salsa Big-Ink.</p></div><span class="price">$12.000</span></div>
+        <div class="item"><div><h3>Promo 2 Cheeseburgers</h3><p>Dos para compartir (o no).</p></div><span class="price">$21.000</span></div>
+        <div class="item"><div><h3>Cara Sucia</h3><p>La próxima de la casa.</p></div><span class="price">Próximamente</span></div>
       </div>
     </div>
   </section>
@@ -194,7 +190,7 @@
 </main>
 
 <footer>© 2026 Inked Burger · Tandil · <a href="https://www.instagram.com/inkedburger/" target="_blank" rel="noopener" style="color:var(--amber)">@inkedburger</a><br>
-  <small>Propuesta de diseño. Imágenes de ingredientes provisorias, generadas con IA, hasta contar con las fotos del local. Menú, precios, dirección y horarios de ejemplo.</small></footer>
+  <small>Propuesta de diseño. Fotos del producto de Inked Burger, retocadas para la web. Dirección y horarios a confirmar.</small></footer>
 
 <script>
 (() => {
@@ -212,12 +208,13 @@
   const HOVER = 78;                                        // altura a la que flota la capa activa sobre su lugar
   const cfg = {
     'bun-bottom': { rank: 0, from:   0, r:  0 },
-    'mayo':       { rank: 1, from: -130, r: -3 },
+    'salsa':      { rank: 1, from: -130, r: -3 },
     'patty':      { rank: 2, from: -130, r:  3 },
     'cheddar':    { rank: 3, from: -130, r: -3 },
-    'onion':      { rank: 4, from: -130, r:  4 },
-    'bun-top':    { rank: 5, from: -130, r: -2 },
+    'bun-top':    { rank: 4, from: -130, r: -2 },
   };
+  const N = Object.keys(cfg).length;                       // cantidad de etapas
+
   layers.forEach(el => {
     const b = el.getBBox();
     el.dataset.cx = b.x + b.width / 2; el.dataset.cy = b.y + b.height / 2;
@@ -240,24 +237,24 @@
   const render = f => {
     const wide = innerWidth >= 900;
     const s = Math.min(innerWidth, innerHeight) / 600;                 // escala del viewBox (meet)
-    const back = 1 - ease(clamp((f - 6.3) / 0.8));                      // 0 al llegar al cierre final
-    const shift = wide ? -innerWidth * 0.22 * ease(clamp(f / 0.9)) * back : 0;
-    const lift = wide ? 0 : (-innerHeight * 0.2 * ease(clamp(f / 0.9)) + innerHeight * 0.1 * (1 - ease(clamp(f / 0.9)))) * back;
+    const back = 1 - ease(clamp((f - (N + 0.3)) / 0.8));                      // 0 al llegar al cierre final
+    const shift = wide ? innerWidth * (0.2 - 0.42 * ease(clamp(f / 0.9))) * back : 0;   // portada a la derecha del título
+    const lift = wide ? 0 : (-innerHeight * 0.2 * ease(clamp(f / 0.9)) + innerHeight * 0.13 * (1 - ease(clamp(f / 0.9)))) * back;
     svg.style.transform = `translate(${shift.toFixed(1)}px, ${lift.toFixed(1)}px)`;
     const ox = (innerWidth - 600 * s) / 2 + shift, oy = (innerHeight - 600 * s) / 2 + lift;
-    const closing = ease(clamp((f - 6.0) / 0.55));                      // 0 = armando, 1 = cerrada
+    const closing = ease(clamp((f - (N + 0.3)) / 0.4));                      // 0 = armando, 1 = cerrada
     const yref = +layers[0].dataset.cy;
     let best = -1, bestAct = 0, bestY = 0, bestX = 0;
 
     layers.forEach(el => {
       const c = cfg[el.dataset.name];
-      const st = Math.max(0, c.rank - 0.4), en = c.rank + 1.05;
+      const st = c.rank ? c.rank + 0.45 : 0, en = c.rank + 1.05;   // entra cuando la anterior ya se lució
       const raw = clamp((f - st) / (en - st));
       const cx = +el.dataset.cx, cy = +el.dataset.cy;
       const d = f - (c.rank + 1.2);
       const act = clamp((0.6 - Math.abs(d)) / 0.2);                      // 1 = capa de la etapa actual
       // se apoya en la pila cuando llega la etapa siguiente (o al cerrar)
-      const rest = c.rank === 5 ? closing : ease(clamp((f - (c.rank + 1.55)) / 0.55));
+      const rest = c.rank === N - 1 ? closing : ease(clamp((f - (c.rank + 1.55)) / 0.55));
       const hover = HOVER * (1 - rest);
       const drop = c.from * (1 - easeSettle(raw));                       // viene desde arriba, con asentamiento
       const rot = c.r * (1 - ease(raw));
@@ -267,23 +264,24 @@
       const gs = 1 - 0.1 * closing;
       el.setAttribute('transform',
         `translate(300 345) scale(${gs.toFixed(4)}) translate(-300 -345) translate(0 ${(-hover + drop + comp).toFixed(2)}) translate(${cx} ${cy}) rotate(${rot.toFixed(2)}) scale(${sc.toFixed(4)}) translate(${-cx} ${-cy})`);
-      el.style.opacity = (clamp((f - (c.rank - 0.9)) / 0.6) * (1 - clamp((closing - 0.85) / 0.15))).toFixed(3);
-      el.style.filter = `brightness(${(0.82 + 0.18 * lit).toFixed(3)}) saturate(${(1.12 - 0.12 * lit).toFixed(3)})`;
+      const enter = c.rank ? clamp((f - (c.rank + 0.45)) / 0.3) : clamp((f - 0.2) / 0.4);
+      el.style.opacity = (enter * (1 - clamp((closing - 0.8) / 0.12))).toFixed(3);
+      el.style.filter = `brightness(${(0.82 + 0.26 * lit).toFixed(3)}) saturate(${(1.12 - 0.12 * lit).toFixed(3)})`;
       if (act > bestAct) {
         bestAct = act; best = c.rank;
         bestY = oy + (cy - hover) * s; bestX = ox + (+el.dataset.right - (+el.dataset.right - cx) * 0.25) * s;
       }
     });
-    full.style.opacity = clamp((closing - 0.6) / 0.25).toFixed(3);
+    full.style.opacity = Math.max(clamp((closing - 0.7) / 0.12), 1 - clamp(f / 0.5)).toFixed(3);   // portada: la burger real armada
 
     // texto de cada etapa: solo se ve el de la capa activa; en escritorio sube/baja hasta quedar a la altura de su capa
     panels.forEach((p, i) => {
-      const act = clamp((0.6 - Math.abs(f - (i + 1.2))) / 0.2);
+      const act = clamp((0.6 - Math.abs(f - (i + 1.2))) / 0.2) * (i === N - 1 ? 1 - clamp((f - (N + 0.25)) / 0.2) : 1);   // el último deja lugar al cierre
       p.style.opacity = act.toFixed(3);
       const r = sections[i].getBoundingClientRect();
       let dy;
       if (wide) {
-        const el = layers[i], hv = HOVER * (1 - (i === 5 ? closing : ease(clamp((f - (i + 1.55)) / 0.55))));
+        const el = layers[i], hv = HOVER * (1 - (i === N - 1 ? closing : ease(clamp((f - (i + 1.55)) / 0.55))));
         const slotY = oy + (+el.dataset.cy - hv) * s;
         dy = slotY - (r.top + r.height / 2);
       } else {
@@ -292,7 +290,7 @@
       p.style.transform = `translateY(${dy.toFixed(1)}px)`;
       if (wide && i === best && leader) {
         const pr = p.getBoundingClientRect();
-        leader.style.opacity = bestAct.toFixed(3);
+        leader.style.opacity = Math.min(bestAct, +p.style.opacity).toFixed(3);
         leader.style.left = (bestX + 14) + 'px';
         leader.style.top = bestY + 'px';
         leader.style.width = Math.max(0, pr.left - 14 - (bestX + 14)) + 'px';
@@ -300,9 +298,9 @@
     });
     if (!wide || best < 0 || bestAct <= 0) leader && (leader.style.opacity = 0);
 
-    const fade = clamp((f - 6.3) / 0.7);               // tras "¿Con hambre?" la burger se apaga
+    const fade = clamp((f - (N + 0.3)) / 0.7);               // tras "¿Con hambre?" la burger se apaga
     svg.style.opacity = (1 - 0.82 * fade).toFixed(3);
-    glow.style.setProperty('--glow', (Math.pow(clamp((f - 5) / 1.2), 2) * (1 - 0.8 * fade)).toFixed(3));
+    glow.style.setProperty('--glow', (Math.pow(clamp((f - (N - 1)) / 1.2), 2) * (1 - 0.8 * fade)).toFixed(3));
   };
 
   const loop = () => {

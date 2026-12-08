@@ -101,6 +101,14 @@
   .foto{display:block;width:100%;height:auto;max-height:34vh;object-fit:cover;object-position:50% 55%;border-radius:14px;margin:0 0 16px}
   footer{position:relative;z-index:1;text-align:center;padding:30px;color:var(--muted);font-size:.85rem;
     background:rgba(26,15,10,.85)}
+  [hidden]{display:none!important}
+  .pill{display:inline-block;margin-bottom:16px;padding:7px 16px;border-radius:999px;background:#a8372f;color:var(--cream);font-weight:800;font-size:.9rem;text-decoration:none}
+  .item .ancho{flex:1}
+  .promos{list-style:none;margin-top:6px}
+  .promos li{display:flex;justify-content:space-between;color:var(--muted);font-size:.95rem;padding:2px 0}
+  @media(max-width:899px) and (max-height:720px){
+    #inicio{padding-top:76px} #inicio h1{font-size:2.2rem} #inicio .lead{font-size:.95rem;margin:10px 0 12px} .pill{margin-bottom:10px}
+  }
   .nota{color:var(--muted);font-size:.95rem;margin-bottom:6px}
   .info{display:grid;gap:6px;color:var(--muted);margin:14px 0 22px}
   .info b{color:var(--cream)}
@@ -133,8 +141,9 @@
 <main>
   <section id="inicio">
     <div>
+      <a class="pill" data-fiestas href="#fiestas" hidden></a>
       <h1>Armada<br>con <em>tinta</em></h1>
-      <p class="lead">Burgers congeladas hechas en Tandil: 3 minutos de microondas y listo. Scrolleá y mirá cómo se arma la tuya.</p>
+      <p class="lead">Burgers congeladas hechas en Tandil, con pan, queso y aderezos incluidos. 3 minutos de microondas y listo.</p>
       <a class="btn" href="#menu">Ver el menú</a>
     </div>
     <div class="hint">↓ bajá para armarla</div>
@@ -158,9 +167,21 @@
   <section class="cta" id="pedir">
     <div class="center-block">
       <h2>¿Con <em>hambre?</em></h2>
-      <p class="lead" style="margin:10px auto 26px">Pedila por WhatsApp. Te llega congelada, con todos sus ingredientes.</p>
+      <p class="lead" style="margin:10px auto 26px">Pedila por WhatsApp. Viene congelada, con pan, queso y aderezos incluidos.</p>
       <a class="btn" href="https://wa.link/gdwyib" target="_blank" rel="noopener">Pedir por WhatsApp</a>
       <a class="btn ghost" href="#como-pedir">Cómo funciona</a>
+    </div>
+  </section>
+
+  <section id="fiestas" data-fiestas hidden>
+    <div class="panel">
+      <span class="kicker">Hamburguesas congeladas, listas para consumir</span>
+      <h2>Pedidos para las <em>fiestas</em></h2>
+      <div class="menu">
+        <div class="item" data-hasta="2026-12-20T23:59:59-03:00" data-corto="Navidad: encargá hasta el 20/12"><div><h3>Navidad</h3><p>Encargos hasta el domingo 20/12.</p></div><span class="price">Entrega 22/12</span></div>
+        <div class="item" data-hasta="2026-12-28T23:59:59-03:00" data-corto="Año Nuevo: encargá hasta el 28/12"><div><h3>Año Nuevo</h3><p>Encargos hasta el lunes 28/12.</p></div><span class="price">Entrega 30/12</span></div>
+      </div>
+      <a class="btn" href="https://wa.link/gdwyib" target="_blank" rel="noopener">Encargar por WhatsApp</a>
     </div>
   </section>
 
@@ -168,10 +189,16 @@
     <div class="panel right">
       <h2>El <em>menú</em></h2>
       <img class="foto" src="img/foto-burger.webp" width="880" height="760" loading="lazy" alt="Cheeseburger de Inked Burger recién armada">
-      <p class="nota">Congeladas, listas para microondas. Stock limitado.</p>
+      <p class="nota">Congeladas, con pan, queso y aderezos incluidos. Stock limitado.</p>
       <div class="menu">
         <div class="item"><div><h3>Cheeseburger</h3><p>Doble carne, doble queso, salsa Big-Ink y pan de papa.</p></div><span class="price">$12.000</span></div>
-        <div class="item"><div><h3>Promo 2 Cheeseburgers</h3><p>Dos para compartir (o no).</p></div><span class="price">$21.000</span></div>
+        <div class="item"><div class="ancho"><h3>Promos</h3>
+          <ul class="promos">
+            <li><span>2 unidades</span><b class="price">$21.000</b></li>
+            <li><span>8 unidades</span><b class="price">$80.000</b></li>
+            <li><span>12 unidades</span><b class="price">$115.000</b></li>
+            <li><span>16 unidades</span><b class="price">$145.000</b></li>
+          </ul></div></div>
         <div class="item"><div><h3>Cara Sucia</h3><p>La próxima de la casa.</p></div><span class="price">Próximamente</span></div>
       </div>
     </div>
@@ -182,10 +209,11 @@
       <h2>Cómo <em>pedir</em></h2>
       <div class="menu">
         <div class="item"><div><h3>1. Pedila por WhatsApp</h3><p>Trabajamos por pedido, sin horarios de local. Stock limitado.</p></div></div>
-        <div class="item"><div><h3>2. Recibila congelada</h3><p>Las cocinamos, envolvemos y entregamos nosotros, en Tandil.</p></div></div>
+        <div class="item"><div><h3>2. Retirala o pedí envío</h3><p>La cocinamos y envolvemos nosotros. Vení a retirarla en Tandil o consultanos por envíos.</p></div></div>
         <div class="item"><div><h3>3. Microondas y listo</h3><p>3 minutos y a comer, sin perder sabor.</p></div></div>
       </div>
       <div class="info">
+        <div><b>WhatsApp:</b> <a href="https://wa.link/gdwyib" target="_blank" rel="noopener" style="color:var(--amber)">280 460-3668</a></div>
         <div><b>Instagram:</b> <a href="https://www.instagram.com/inkedburger/" target="_blank" rel="noopener" style="color:var(--amber)">@inkedburger</a></div>
       </div>
       <a class="btn" href="https://wa.link/gdwyib" target="_blank" rel="noopener">Pedir por WhatsApp</a>
@@ -197,6 +225,18 @@
   <small>Propuesta de diseño. Fotos del producto de Inked Burger, retocadas para la web.</small></footer>
 
 <script>
+// Pedidos para las fiestas: cada fecha se oculta sola cuando vence el plazo de encargo.
+(() => {
+  const vigentes = [...document.querySelectorAll('[data-hasta]')].filter(el => {
+    const ok = Date.now() <= Date.parse(el.dataset.hasta);
+    el.hidden = !ok;
+    return ok;
+  });
+  if (!vigentes.length) return;
+  document.querySelectorAll('[data-fiestas]').forEach(el => el.hidden = false);
+  document.querySelector('.pill').textContent = '🎄 ' + vigentes[0].dataset.corto;
+})();
+
 (() => {
   const layers = [...document.querySelectorAll('#burger-bg .layer')];
   const glow = document.querySelector('.glow');
@@ -243,7 +283,10 @@
     const s = Math.min(innerWidth, innerHeight) / 600;                 // escala del viewBox (meet)
     const back = 1 - ease(clamp((f - (N + 0.3)) / 0.8));                      // 0 al llegar al cierre final
     const shift = wide ? innerWidth * (0.2 - 0.42 * ease(clamp(f / 0.9))) * back : 0;   // portada a la derecha del título
-    const lift = wide ? 0 : (-innerHeight * 0.2 * ease(clamp(f / 0.9)) + innerHeight * 0.13 * (1 - ease(clamp(f / 0.9)))) * back;
+    // en celular, la portada se dibuja debajo del texto, sin taparlo
+    const hint = document.querySelector('.hint');
+    const heroOff = Math.max(innerHeight * 0.13, hint.offsetTop + hint.offsetHeight + 6 - ((innerHeight - 600 * s) / 2 + 183.4 * s));
+    const lift = wide ? 0 : (-innerHeight * 0.2 * ease(clamp(f / 0.9)) + heroOff * (1 - ease(clamp(f / 0.9)))) * back;
     svg.style.transform = `translate(${shift.toFixed(1)}px, ${lift.toFixed(1)}px)`;
     const ox = (innerWidth - 600 * s) / 2 + shift, oy = (innerHeight - 600 * s) / 2 + lift;
     const closing = ease(clamp((f - (N + 0.3)) / 0.4));                      // 0 = armando, 1 = cerrada

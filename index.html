@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inked Burger · Burgers en Tandil</title>
-<meta name="description" content="Inked Burger, hamburguesas en Tandil. Mirá cómo se arma tu próxima burger.">
+<title>Inked Burger · Burgers congeladas en Tandil</title>
+<meta name="description" content="Inked Burger, Tandil: hamburguesas congeladas por pedido, doble carne y doble queso. 3 minutos de microondas y listo.">
 <style>
   :root{
     --bg:#1a0f0a; --bg2:#2a1710; --cream:#fff3dc; --amber:#ffb627; --red:#e63e2b; --muted:#d9c3a5;
@@ -82,7 +82,7 @@
   .stage .panel{background:rgba(26,15,10,.5)}
   .stage .lead{margin:6px 0 0}
   #inicio{min-height:70vh}
-  .cta,#menu,#visitanos{min-height:80vh}
+  .cta,#menu,#como-pedir{min-height:80vh}
   .left{align-self:flex-start}
   .cta{align-items:center;text-align:center}
   .cta h2{font-size:clamp(2.6rem,8vw,6rem);line-height:.95;text-shadow:0 4px 30px rgba(0,0,0,.7)}
@@ -101,6 +101,7 @@
   .foto{display:block;width:100%;height:auto;max-height:34vh;object-fit:cover;object-position:50% 55%;border-radius:14px;margin:0 0 16px}
   footer{position:relative;z-index:1;text-align:center;padding:30px;color:var(--muted);font-size:.85rem;
     background:rgba(26,15,10,.85)}
+  .nota{color:var(--muted);font-size:.95rem;margin-bottom:6px}
   .info{display:grid;gap:6px;color:var(--muted);margin:14px 0 22px}
   .info b{color:var(--cream)}
 
@@ -126,14 +127,14 @@
 <div id="leader" aria-hidden="true"></div>
 <header>
   <a class="logo" href="#inicio">INKED <span>BURGER</span></a>
-  <nav><a href="#menu">Menú</a><a href="#pan">Ingredientes</a><a href="#visitanos">Visitanos</a><a class="btn" href="#pedir">Pedí ahora</a></nav>
+  <nav><a href="#menu">Menú</a><a href="#pan">Ingredientes</a><a href="#como-pedir">Cómo pedir</a><a class="btn" href="#pedir">Pedí ahora</a></nav>
 </header>
 
 <main>
   <section id="inicio">
     <div>
       <h1>Armada<br>con <em>tinta</em></h1>
-      <p class="lead">Burgers en Tandil con pan de papa de autor, blend de carnes, cheddar de máxima calidad y salsa Big-Ink. Scrolleá y mirá cómo se arma la tuya.</p>
+      <p class="lead">Burgers congeladas hechas en Tandil: 3 minutos de microondas y listo. Scrolleá y mirá cómo se arma la tuya.</p>
       <a class="btn" href="#menu">Ver el menú</a>
     </div>
     <div class="hint">↓ bajá para armarla</div>
@@ -146,10 +147,10 @@
     <div class="panel left"><span class="kicker">02 · La firma</span><h2>Salsa <em>Big-Ink</em></h2><p class="lead">Ketchup, mostaza, cebolla picada y los ingredientes secretos de la casa.</p></div>
   </section>
   <section class="stage" id="carne">
-    <div class="panel right"><span class="kicker">03 · El corazón</span><h2>Blend de <em>carnes</em></h2><p class="lead">Medallones de 100 g. La burger completa pesa 300 g.</p></div>
+    <div class="panel right"><span class="kicker">03 · El corazón</span><h2>Doble <em>carne</em></h2><p class="lead">Dos medallones de 100 g de nuestro blend. La burger completa pesa 300 g.</p></div>
   </section>
   <section class="stage" id="cheddar">
-    <div class="panel left"><span class="kicker">04 · Derretido</span><h2>Cheddar de <em>máxima calidad</em></h2><p class="lead">Derretido sobre la carne, cayendo por los costados.</p></div>
+    <div class="panel left"><span class="kicker">04 · Derretido</span><h2>Doble <em>queso</em></h2><p class="lead">Cheddar de máxima calidad, derretido sobre la carne.</p></div>
   </section>
   <section class="stage" id="tapa">
     <div class="panel right"><span class="kicker">05 · El cierre</span><h2>Y se <em>cierra</em></h2><p class="lead">Mega simple: el secreto está en los ingredientes.</p></div>
@@ -157,9 +158,9 @@
   <section class="cta" id="pedir">
     <div class="center-block">
       <h2>¿Con <em>hambre?</em></h2>
-      <p class="lead" style="margin:10px auto 26px">Pedila por WhatsApp y armamos la tuya. Burgers en Tandil.</p>
+      <p class="lead" style="margin:10px auto 26px">Pedila por WhatsApp. Te llega congelada, con todos sus ingredientes.</p>
       <a class="btn" href="https://wa.link/gdwyib" target="_blank" rel="noopener">Pedir por WhatsApp</a>
-      <a class="btn ghost" href="#visitanos">Cómo llegar</a>
+      <a class="btn ghost" href="#como-pedir">Cómo funciona</a>
     </div>
   </section>
 
@@ -167,30 +168,33 @@
     <div class="panel right">
       <h2>El <em>menú</em></h2>
       <img class="foto" src="img/foto-burger.webp" width="880" height="760" loading="lazy" alt="Cheeseburger de Inked Burger recién armada">
+      <p class="nota">Congeladas, listas para microondas. Stock limitado.</p>
       <div class="menu">
-        <div class="item"><div><h3>Cheeseburger</h3><p>Pan de papa, blend de carnes, cheddar y salsa Big-Ink.</p></div><span class="price">$12.000</span></div>
+        <div class="item"><div><h3>Cheeseburger</h3><p>Doble carne, doble queso, salsa Big-Ink y pan de papa.</p></div><span class="price">$12.000</span></div>
         <div class="item"><div><h3>Promo 2 Cheeseburgers</h3><p>Dos para compartir (o no).</p></div><span class="price">$21.000</span></div>
         <div class="item"><div><h3>Cara Sucia</h3><p>La próxima de la casa.</p></div><span class="price">Próximamente</span></div>
       </div>
     </div>
   </section>
 
-  <section id="visitanos">
+  <section id="como-pedir">
     <div class="panel">
-      <h2>Vi<em>sitanos</em></h2>
-      <div class="info">
-        <div><b>Ciudad:</b> Tandil, Buenos Aires</div>
-        <div><b>Dirección:</b> a confirmar</div>
-        <div><b>Horario:</b> a confirmar</div>
-        <div><b>Instagram:</b> <a href="https://www.instagram.com/inkedburger/" target="_blank" rel="noopener" style="color:var(--amber)">@inkedburger</a></div>
-        <div><b>WhatsApp:</b> <a href="https://wa.link/gdwyib" target="_blank" rel="noopener" style="color:var(--amber)">escribinos</a></div>
+      <h2>Cómo <em>pedir</em></h2>
+      <div class="menu">
+        <div class="item"><div><h3>1. Pedila por WhatsApp</h3><p>Trabajamos por pedido, sin horarios de local. Stock limitado.</p></div></div>
+        <div class="item"><div><h3>2. Recibila congelada</h3><p>Las cocinamos, envolvemos y entregamos nosotros, en Tandil.</p></div></div>
+        <div class="item"><div><h3>3. Microondas y listo</h3><p>3 minutos y a comer, sin perder sabor.</p></div></div>
       </div>
+      <div class="info">
+        <div><b>Instagram:</b> <a href="https://www.instagram.com/inkedburger/" target="_blank" rel="noopener" style="color:var(--amber)">@inkedburger</a></div>
+      </div>
+      <a class="btn" href="https://wa.link/gdwyib" target="_blank" rel="noopener">Pedir por WhatsApp</a>
     </div>
   </section>
 </main>
 
 <footer>© 2026 Inked Burger · Tandil · <a href="https://www.instagram.com/inkedburger/" target="_blank" rel="noopener" style="color:var(--amber)">@inkedburger</a><br>
-  <small>Propuesta de diseño. Fotos del producto de Inked Burger, retocadas para la web. Dirección y horarios a confirmar.</small></footer>
+  <small>Propuesta de diseño. Fotos del producto de Inked Burger, retocadas para la web.</small></footer>
 
 <script>
 (() => {

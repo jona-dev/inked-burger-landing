@@ -114,6 +114,28 @@
   .info b{color:var(--cream)}
 
   @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hint{animation:none}}
+
+  #control{display:none}
+  @media(max-width:899px){
+    #control{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4;
+      display:flex;align-items:center;gap:14px;padding:6px;border-radius:999px;background:rgba(26,15,10,.84);
+      border:1px solid rgba(255,182,39,.28);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+      box-shadow:0 10px 30px rgba(0,0,0,.45);white-space:nowrap;transition:opacity .25s,visibility .25s}
+    #control.oculto{opacity:0;visibility:hidden}
+    #control button{font:inherit;border:0;border-radius:999px;height:44px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+    #control button:active{transform:scale(.96)}
+    #control .atras{width:44px;background:rgba(255,182,39,.14);color:var(--cream);font-size:1.2rem}
+    #control .atras:disabled{opacity:.3}
+    #control .sigue{min-width:136px;padding:0 18px;background:var(--amber);color:#2a1710;font-weight:800}
+    .puntos{display:flex;gap:6px}
+    .puntos i{width:7px;height:7px;border-radius:50%;background:rgba(255,243,220,.25);transition:background .25s}
+    .puntos i.on{background:var(--amber)}
+    /* el texto de cada ingrediente queda clavado en pantalla: no se mueve con el scroll, así no tiembla */
+    .stage .panel{position:fixed;left:18px;right:18px;bottom:calc(82px + env(safe-area-inset-bottom));width:auto;pointer-events:none}
+    .cta{padding-bottom:96px}
+    .hint{display:none}
+    footer{padding-bottom:90px}
+  }
 </style>
 </head>
 <body>
@@ -133,6 +155,11 @@
 </svg>
 
 <div id="leader" aria-hidden="true"></div>
+<div id="control" role="group" aria-label="Armado paso a paso">
+  <button type="button" class="atras" aria-label="Ingrediente anterior">↑</button>
+  <span class="puntos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+  <button type="button" class="sigue">Armala ↓</button>
+</div>
 <header>
   <a class="logo" href="#inicio">INKED <span>BURGER</span></a>
   <nav><a href="#menu">Menú</a><a href="#pan">Ingredientes</a><a href="#como-pedir">Cómo pedir</a><a class="btn" href="#pedir">Pedí ahora</a></nav>
@@ -276,19 +303,30 @@
   const panels = [...document.querySelectorAll('.stage .panel')];
   const sections = panels.map(p => p.parentElement);
   let target = 0, current = 0;
-  const readScroll = () => { target = scrollY / (innerHeight * 0.6); };
+  // En celular la barra del navegador aparece y desaparece al deslizar y cambia innerHeight: se mide una sola vez
+  // por ancho de pantalla, para que la animación no pegue saltos.
+  const probe = document.createElement('div');
+  probe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100vh;visibility:hidden;pointer-events:none';
+  document.body.append(probe);
+  let vh = 0, H = 0, lastW = 0;
+  const measure = () => {
+    vh = probe.offsetHeight || innerHeight;
+    if (innerWidth !== lastW || innerWidth >= 900) { H = innerHeight; lastW = innerWidth; }
+    svg.style.height = innerWidth >= 900 ? '' : H + 'px';
+  };
+  const readScroll = () => { target = scrollY / (vh * 0.6); };
 
   const render = f => {
     const wide = innerWidth >= 900;
-    const s = Math.min(innerWidth, innerHeight) / 600;                 // escala del viewBox (meet)
+    const s = Math.min(innerWidth, H) / 600;                       // escala del viewBox (meet)
     const back = 1 - ease(clamp((f - (N + 0.3)) / 0.8));                      // 0 al llegar al cierre final
     const shift = wide ? innerWidth * (0.2 - 0.42 * ease(clamp(f / 0.9))) * back : 0;   // portada a la derecha del título
     // en celular, la portada se dibuja debajo del texto, sin taparlo
-    const hint = document.querySelector('.hint');
-    const heroOff = Math.max(innerHeight * 0.13, hint.offsetTop + hint.offsetHeight + 6 - ((innerHeight - 600 * s) / 2 + 183.4 * s));
-    const lift = wide ? 0 : (-innerHeight * 0.2 * ease(clamp(f / 0.9)) + heroOff * (1 - ease(clamp(f / 0.9)))) * back;
+    const intro = document.querySelector('#inicio > div');
+    const heroOff = Math.max(H * 0.13, intro.offsetTop + intro.offsetHeight + 6 - ((H - 600 * s) / 2 + 183.4 * s));
+    const lift = wide ? 0 : (-H * 0.2 * ease(clamp(f / 0.9)) + heroOff * (1 - ease(clamp(f / 0.9)))) * back;
     svg.style.transform = `translate(${shift.toFixed(1)}px, ${lift.toFixed(1)}px)`;
-    const ox = (innerWidth - 600 * s) / 2 + shift, oy = (innerHeight - 600 * s) / 2 + lift;
+    const ox = (innerWidth - 600 * s) / 2 + shift, oy = (H - 600 * s) / 2 + lift;
     const closing = ease(clamp((f - (N + 0.3)) / 0.4));                      // 0 = armando, 1 = cerrada
     const yref = +layers[0].dataset.cy;
     let best = -1, bestAct = 0, bestY = 0, bestX = 0;
@@ -325,16 +363,13 @@
     panels.forEach((p, i) => {
       const act = clamp((0.6 - Math.abs(f - (i + 1.2))) / 0.2) * (i === N - 1 ? 1 - clamp((f - (N + 0.25)) / 0.2) : 1);   // el último deja lugar al cierre
       p.style.opacity = act.toFixed(3);
-      const r = sections[i].getBoundingClientRect();
-      let dy;
       if (wide) {
+        const r = sections[i].getBoundingClientRect();
         const el = layers[i], hv = HOVER * (1 - (i === N - 1 ? closing : ease(clamp((f - (i + 1.55)) / 0.55))));
-        const slotY = oy + (+el.dataset.cy - hv) * s;
-        dy = slotY - (r.top + r.height / 2);
+        p.style.transform = `translateY(${(oy + (+el.dataset.cy - hv) * s - (r.top + r.height / 2)).toFixed(1)}px)`;
       } else {
-        dy = (innerHeight - 24 - p.offsetHeight / 2) - (r.bottom - 36 - p.offsetHeight / 2);   // en celular, pegado abajo
+        p.style.transform = '';                              // en celular lo ubica el CSS (fijo abajo)
       }
-      p.style.transform = `translateY(${dy.toFixed(1)}px)`;
       if (wide && i === best && leader) {
         const pr = p.getBoundingClientRect();
         leader.style.opacity = Math.min(bestAct, +p.style.opacity).toFixed(3);
@@ -344,6 +379,10 @@
       }
     });
     if (!wide || best < 0 || bestAct <= 0) leader && (leader.style.opacity = 0);
+    // en celular el cierre aparece recién cuando se va el texto del último ingrediente
+    const show = wide ? 1 : clamp((f - (N + 0.25)) / 0.2);
+    cta.style.opacity = show.toFixed(3);
+    cta.style.visibility = show > 0.02 ? '' : 'hidden';
 
     const fade = clamp((f - (N + 0.3)) / 0.7);               // tras "¿Con hambre?" la burger se apaga
     svg.style.opacity = (1 - 0.82 * fade).toFixed(3);
@@ -357,9 +396,54 @@
     requestAnimationFrame(loop);
   };
 
-  addEventListener('scroll', readScroll, { passive: true });
-  addEventListener('resize', readScroll);
-  readScroll(); current = target; loop();
+  // Botón "paso a paso" (celular): cada toque lleva al ingrediente siguiente con un recorrido suave.
+  const control = document.getElementById('control');
+  const back_ = control.querySelector('.atras'), next = control.querySelector('.sigue');
+  const dots = [...control.querySelectorAll('.puntos i')];
+  const cta = document.getElementById('pedir');
+  let going = null, anim = 0;
+  const stops = () => [0, ...panels.map((_, i) => (i + 1.2) * vh * 0.6),
+    Math.max((N + 0.55) * vh * 0.6, cta.getBoundingClientRect().bottom + scrollY - innerHeight)];
+  const stepAt = (list, y) => list.reduce((acc, v, i) => (y >= v - 6 ? i : acc), 0);
+  const updateControl = () => {
+    const list = stops(), last = list.length - 1;
+    const i = going ?? stepAt(list, scrollY);
+    const label = i === 0 ? 'Armala ↓' : i < N ? 'Siguiente ↓' : i === N ? 'Cerrarla ↓' : 'De nuevo ↻';
+    if (next.textContent !== label) next.textContent = label;
+    dots.forEach((d, k) => d.classList.toggle('on', k < i));
+    back_.disabled = scrollY <= 6 && going === null;
+    control.classList.toggle('oculto', scrollY > list[last] + innerHeight * 0.2);   // de ahí en más, menú y datos
+  };
+  const stop = () => { cancelAnimationFrame(anim); going = null; };
+  const goTo = i => {
+    cancelAnimationFrame(anim);
+    going = i;
+    const from = scrollY, to = stops()[i];
+    const time = reduce ? 1 : Math.min(1500, 650 + Math.abs(to - from) * 0.4);
+    const t0 = performance.now();
+    const step = now => {
+      const t = clamp((now - t0) / time);
+      scrollTo({ top: from + (to - from) * (0.5 - Math.cos(Math.PI * t) / 2), behavior: 'instant' });
+      if (t < 1) anim = requestAnimationFrame(step); else going = null;
+      updateControl();
+    };
+    anim = requestAnimationFrame(step);
+    updateControl();
+  };
+  next.addEventListener('click', () => {
+    const list = stops(), i = going ?? stepAt(list, scrollY);
+    goTo(i >= list.length - 1 ? 0 : i + 1);
+  });
+  back_.addEventListener('click', () => {
+    const list = stops(), i = going ?? stepAt(list, scrollY);
+    goTo(going === null && scrollY > list[i] + 6 ? i : Math.max(0, i - 1));
+  });
+  // si la persona desliza con el dedo, manda ella
+  ['touchstart', 'wheel'].forEach(type => addEventListener(type, e => { if (!control.contains(e.target)) stop(); }, { passive: true }));
+
+  addEventListener('scroll', () => { readScroll(); updateControl(); }, { passive: true });
+  addEventListener('resize', () => { measure(); readScroll(); updateControl(); });
+  measure(); readScroll(); current = target; loop(); updateControl();
 })();
 </script>
 </body>

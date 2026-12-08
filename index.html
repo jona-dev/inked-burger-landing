@@ -1,10 +1,90 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-AR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inked Burger · Burgers congeladas en Tandil</title>
-<meta name="description" content="Inked Burger, Tandil: hamburguesas congeladas por pedido, doble carne y doble queso. 3 minutos de microondas y listo.">
+<title>Inked Burger Tandil | Hamburguesas congeladas para microondas</title>
+<meta name="description" content="Hamburguesas congeladas en Tandil: doble carne, doble queso, pan de papa y salsa Big-Ink. Listas en 3 minutos de microondas. Pedilas por WhatsApp.">
+<link rel="canonical" href="https://inked-burger.onrender.com/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#1a0f0a">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Inked Burger">
+<meta property="og:title" content="Inked Burger Tandil | Hamburguesas congeladas para microondas">
+<meta property="og:description" content="Hamburguesas congeladas en Tandil: doble carne, doble queso, pan de papa y salsa Big-Ink. Listas en 3 minutos de microondas. Pedilas por WhatsApp.">
+<meta property="og:url" content="https://inked-burger.onrender.com/">
+<meta property="og:image" content="https://inked-burger.onrender.com/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hamburguesa doble de Inked Burger, Tandil">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="img/completa.webp">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FoodEstablishment",
+ "@id": "https://inked-burger.onrender.com/#negocio",
+ "name": "Inked Burger",
+ "description": "Hamburguesas congeladas en Tandil: doble carne, doble queso, pan de papa y salsa Big-Ink. Listas en 3 minutos de microondas. Pedilas por WhatsApp.",
+ "url": "https://inked-burger.onrender.com/",
+ "image": [
+  "https://inked-burger.onrender.com/img/compartir.jpg",
+  "https://inked-burger.onrender.com/img/foto-burger.webp"
+ ],
+ "logo": "https://inked-burger.onrender.com/img/icono-192.png",
+ "telephone": "+542804603668",
+ "servesCuisine": "Hamburguesas",
+ "priceRange": "$$",
+ "address": {
+  "@type": "PostalAddress",
+  "addressLocality": "Tandil",
+  "addressRegion": "Buenos Aires",
+  "addressCountry": "AR"
+ },
+ "areaServed": {
+  "@type": "City",
+  "name": "Tandil"
+ },
+ "sameAs": [
+  "https://www.instagram.com/inkedburger/"
+ ],
+ "hasMenu": {
+  "@type": "Menu",
+  "hasMenuSection": {
+   "@type": "MenuSection",
+   "name": "Hamburguesas congeladas",
+   "hasMenuItem": [
+    {
+     "@type": "MenuItem",
+     "name": "Cheeseburger",
+     "description": "Doble carne, doble queso cheddar, salsa Big-Ink y pan de papa. Congelada, lista para microondas.",
+     "offers": {
+      "@type": "Offer",
+      "price": "12000",
+      "priceCurrency": "ARS",
+      "availability": "https://schema.org/LimitedAvailability",
+      "url": "https://inked-burger.onrender.com/#menu"
+     }
+    },
+    {
+     "@type": "MenuItem",
+     "name": "Promo 2 Cheeseburgers",
+     "offers": {
+      "@type": "Offer",
+      "price": "21000",
+      "priceCurrency": "ARS",
+      "availability": "https://schema.org/LimitedAvailability",
+      "url": "https://inked-burger.onrender.com/#menu"
+     }
+    }
+   ]
+  }
+ }
+}
+</script>
 <style>
   :root{
     --bg:#1a0f0a; --bg2:#2a1710; --cream:#fff3dc; --amber:#ffb627; --red:#e63e2b; --muted:#d9c3a5;
@@ -149,7 +229,9 @@
     <g class="layer" data-name="salsa"><image href="img/salsa.webp" x="159.1" y="311.8" width="256.0" height="205.4"/></g>
     <g class="layer" data-name="patty"><image href="img/patty.webp" x="150.0" y="279.7" width="300.0" height="206.7"/></g>
     <g class="layer" data-name="cheddar"><image href="img/cheddar.webp" x="157.0" y="260.7" width="286.0" height="196.6"/></g>
-    <g class="layer" data-name="bun-top"><image href="img/bun-top.webp" x="146.0" y="150.7" width="308.0" height="268.5"/></g>
+    <g class="layer" data-name="patty-2"><g transform="translate(600 0) scale(-1 1)"><image href="img/patty.webp" x="154.0" y="251.0" width="292.0" height="201.2"/></g></g>
+    <g class="layer" data-name="cheddar-2"><g transform="translate(600 0) scale(-1 1)"><image href="img/cheddar.webp" x="160.0" y="233.3" width="280.0" height="192.5"/></g></g>
+    <g class="layer" data-name="bun-top"><image href="img/bun-top.webp" x="146.0" y="122.7" width="308.0" height="268.5"/></g>
     <g id="full" style="opacity:0"><image href="img/completa.webp" x="127.0" y="183.4" width="346.0" height="337.1"/></g>
   </g>
 </svg>
@@ -276,15 +358,21 @@
   //  - en "Y se cierra" todo se apoya y se funde con la foto de la burger completa.
   // Unidades = las del viewBox del SVG (600x600). `w` es el ancho de cada foto, `off` cuánto sube su centro
   // respecto del centro del pan de abajo cuando ya está apoyada.
-  const HOVER = 78;                                        // altura a la que flota la capa activa sobre su lugar
+  // rank = etapa en la que entra la capa. float = cuánto flota sobre su lugar mientras está desarmada.
+  // until = etapa en la que se apoya. Los dos medallones y los dos quesos quedan abiertos para que se vean ambos.
   const cfg = {
-    'bun-bottom': { rank: 0, from:   0, r:  0 },
-    'salsa':      { rank: 1, from: -130, r: -3 },
-    'patty':      { rank: 2, from: -130, r:  3 },
-    'cheddar':    { rank: 3, from: -130, r: -3 },
-    'bun-top':    { rank: 4, from: -130, r: -2 },
+    'bun-bottom': { rank: 0, until: 0, float:   0, from:    0, r:  0 },
+    'salsa':      { rank: 1, until: 1, float:  78, from: -130, r: -3 },
+    'patty':      { rank: 2, until: 2, float:  50, from: -130, r:  3 },
+    'cheddar':    { rank: 3, until: 3, float:  48, from: -110, r: -3 },
+    'patty-2':    { rank: 2, until: 3, float: 128, from: -110, r: -3, delay: 0.1 },
+    'cheddar-2':  { rank: 3, until: 3, float: 162, from: -90,  r:  3, delay: 0.1 },
+    'bun-top':    { rank: 4, until: 4, float:  72, from: -110, r: -2 },
   };
-  const N = Object.keys(cfg).length;                       // cantidad de etapas
+  const N = 5;                                             // cantidad de etapas
+  const anchors = ['bun-bottom', 'salsa', 'patty-2', 'cheddar-2', 'bun-top']   // capa que señala cada texto
+    .map(n => layers.find(el => el.dataset.name === n));
+  const DOWN = 20;                                         // baja la pila abierta para que no toque el menú de arriba
 
   layers.forEach(el => {
     const b = el.getBBox();
@@ -316,6 +404,10 @@
   };
   const readScroll = () => { target = scrollY / (vh * 0.6); };
 
+  // altura a la que flota una capa: se apoya cuando llega la etapa siguiente (la tapa, al cerrar)
+  const floating = (c, f, closing) =>
+    c.float * (1 - (c.rank === N - 1 ? closing : ease(clamp((f - (c.until + 1.55)) / 0.55))));
+
   const render = f => {
     const wide = innerWidth >= 900;
     const s = Math.min(innerWidth, H) / 600;                       // escala del viewBox (meet)
@@ -333,14 +425,13 @@
 
     layers.forEach(el => {
       const c = cfg[el.dataset.name];
-      const st = c.rank ? c.rank + 0.45 : 0, en = c.rank + 1.05;   // entra cuando la anterior ya se lució
+      const wait = c.delay || 0;
+      const st = c.rank ? c.rank + 0.45 + wait : 0, en = c.rank + 1.05 + wait;   // entra cuando la anterior ya se lució
       const raw = clamp((f - st) / (en - st));
       const cx = +el.dataset.cx, cy = +el.dataset.cy;
       const d = f - (c.rank + 1.2);
       const act = clamp((0.6 - Math.abs(d)) / 0.2);                      // 1 = capa de la etapa actual
-      // se apoya en la pila cuando llega la etapa siguiente (o al cerrar)
-      const rest = c.rank === N - 1 ? closing : ease(clamp((f - (c.rank + 1.55)) / 0.55));
-      const hover = HOVER * (1 - rest);
+      const hover = floating(c, f, closing);
       const drop = c.from * (1 - easeSettle(raw));                       // viene desde arriba, con asentamiento
       const rot = c.r * (1 - ease(raw));
       const lit = Math.max(act, closing);
@@ -348,13 +439,13 @@
       const comp = (cy - yref) * -0.18 * closing;                        // al cerrar la pila se compacta
       const gs = 1 - 0.1 * closing;
       el.setAttribute('transform',
-        `translate(300 345) scale(${gs.toFixed(4)}) translate(-300 -345) translate(0 ${(-hover + drop + comp).toFixed(2)}) translate(${cx} ${cy}) rotate(${rot.toFixed(2)}) scale(${sc.toFixed(4)}) translate(${-cx} ${-cy})`);
-      const enter = c.rank ? clamp((f - (c.rank + 0.45)) / 0.3) : clamp((f - 0.2) / 0.4);
+        `translate(300 345) scale(${gs.toFixed(4)}) translate(-300 -345) translate(0 ${(DOWN * (1 - closing) - hover + drop + comp).toFixed(2)}) translate(${cx} ${cy}) rotate(${rot.toFixed(2)}) scale(${sc.toFixed(4)}) translate(${-cx} ${-cy})`);
+      const enter = c.rank ? clamp((f - st) / 0.3) : clamp((f - 0.2) / 0.4);
       el.style.opacity = (enter * (1 - clamp((closing - 0.8) / 0.12))).toFixed(3);
       el.style.filter = `brightness(${(0.82 + 0.26 * lit).toFixed(3)}) saturate(${(1.12 - 0.12 * lit).toFixed(3)})`;
-      if (act > bestAct) {
+      if (el === anchors[c.rank] && act > bestAct) {
         bestAct = act; best = c.rank;
-        bestY = oy + (cy - hover) * s; bestX = ox + (+el.dataset.right - (+el.dataset.right - cx) * 0.25) * s;
+        bestY = oy + (cy + DOWN * (1 - closing) - hover) * s; bestX = ox + (+el.dataset.right - (+el.dataset.right - cx) * 0.25) * s;
       }
     });
     full.style.opacity = Math.max(clamp((closing - 0.7) / 0.12), 1 - clamp(f / 0.5)).toFixed(3);   // portada: la burger real armada
@@ -365,8 +456,8 @@
       p.style.opacity = act.toFixed(3);
       if (wide) {
         const r = sections[i].getBoundingClientRect();
-        const el = layers[i], hv = HOVER * (1 - (i === N - 1 ? closing : ease(clamp((f - (i + 1.55)) / 0.55))));
-        p.style.transform = `translateY(${(oy + (+el.dataset.cy - hv) * s - (r.top + r.height / 2)).toFixed(1)}px)`;
+        const el = anchors[i], hv = floating(cfg[el.dataset.name], f, closing);
+        p.style.transform = `translateY(${(oy + (+el.dataset.cy + DOWN * (1 - closing) - hv) * s - (r.top + r.height / 2)).toFixed(1)}px)`;
       } else {
         p.style.transform = '';                              // en celular lo ubica el CSS (fijo abajo)
       }
